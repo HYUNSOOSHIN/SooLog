@@ -9,11 +9,15 @@ const IndexPage = () => (
         <div id="container-home">
             <div className="logo-view">
                 <Link className="logo" to="/resume">
-                    <img src={"/images/hyunsoo.jpg"} />
+                    <img src={"/images/hyunsoo.jpg"} alt="신현수 프로필 사진" />
                 </Link>
             </div>
             <h1>HYUNSOOSHIN</h1>
             <p>안녕하세요. 신현수입니다.</p>
+            <p className="blog-intro">개발하며 배운 것과 일상을 블로그에 기록하고 있어요.</p>
+            <a className="blog-link" href="https://blog.hyunsooshin.com">
+                블로그 글 보러 가기 →
+            </a>
         </div>
     </Layout>
 );

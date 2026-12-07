@@ -36,7 +36,7 @@ const Header = ({ siteTitle }) => {
             </button>
 
             <nav className={isSideBar ? "active" : ""}>
-                <Link to="/blog">Blog</Link>
+                <a href="https://blog.hyunsooshin.com">Blog</a>
                 <a href="https://github.com/HYUNSOOSHIN" target="_blank" rel="noreferrer">
                     Github
                 </a>
