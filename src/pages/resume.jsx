@@ -64,22 +64,10 @@ const ResumePage = () => {
                                     <p className="content">신현수</p>
                                 </div>
                                 <div className="content-box">
-                                    <i className="fa-solid fa-cake-candles"></i>
-                                    <p className="content">1995.05.09</p>
-                                </div>
-                                <div className="content-box">
-                                    <i className="fa-solid fa-house"></i>
-                                    <p className="content">서울특별시 관악구 신림동</p>
-                                </div>
-                                <div className="content-box">
                                     <i className="fa-solid fa-m"></i>
                                     <p className="content">ISTP</p>
                                 </div>
                                 <h3>Contact</h3>
-                                <div className="content-box">
-                                    <i className="fa-solid fa-phone"></i>
-                                    <p className="content">010-0000-0000</p>
-                                </div>
                                 <div className="content-box">
                                     <i className="fa-solid fa-square-envelope"></i>
                                     <p className="content">shs0655@gmail.com</p>
