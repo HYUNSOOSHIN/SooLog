@@ -14,7 +14,7 @@ const IndexPage = () => (
             </div>
             <h1>HYUNSOOSHIN</h1>
             <p>안녕하세요. 신현수입니다.</p>
-            <p className="blog-intro">개발하며 배운 것과 일상을 블로그에 기록하고 있어요.</p>
+            <p className="blog-intro">돈 관리와 재테크 이야기를 블로그에 기록하고 있어요.</p>
             <a className="blog-link" href="https://blog.hyunsooshin.com">
                 블로그 글 보러 가기 →
             </a>
