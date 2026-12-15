@@ -34,8 +34,7 @@
     justify-content: center;
     align-items: center;
     width: 300px;
-    text-align: center;
-    word-break: keep-all;
+    height: 300px;
     z-index: 0;
 
     .logo-view {
@@ -76,27 +75,6 @@
 
     p {
         font-size: 16px;
-    }
-
-    .blog-intro {
-        margin-top: 0;
-        line-height: 1.5;
-        color: #555;
-    }
-
-    .blog-link {
-        margin-top: 10px;
-        padding: 10px 20px;
-        border: 2px solid $primary;
-        border-radius: 25px;
-        color: $primary;
-        font-family: GmarketSansM;
-        text-decoration: none;
-
-        &:hover {
-            background-color: $primary;
-            color: #fff;
-        }
     }
 }
 
