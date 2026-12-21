@@ -24,7 +24,11 @@ const path = Astro.url.pathname;
                 <a class="blog-title" href="/blog/">
                     {BLOG.title}
                 </a>
-                <p class="blog-desc">{BLOG.description}</p>
+                <p class="blog-desc">
+                    {BLOG.description.split(/(?<=,)\s+/).map((part) => (
+                        <span>{part} </span>
+                    ))}
+                </p>
             </div>
             <form class="blog-search" action="/blog/search/" method="get" role="search">
                 <label class="visually-hidden" for="blog-search-input">블로그 글 검색</label>

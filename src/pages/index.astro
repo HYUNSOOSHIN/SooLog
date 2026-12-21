@@ -39,7 +39,11 @@ const jsonLd = {
             <div class="section-head">
                 <div>
                     <h2 id="home-blog-title">최신 블로그 글</h2>
-                    <p>{BLOG.title} · {BLOG.description}</p>
+                    <p class="section-desc">
+                        {[`${BLOG.title} ·`, ...BLOG.description.split(/(?<=,)\s+/)].map((part) => (
+                            <span>{part} </span>
+                        ))}
+                    </p>
                 </div>
                 <a class="more" href="/blog/">
                     전체 보기 <span aria-hidden="true">→</span>

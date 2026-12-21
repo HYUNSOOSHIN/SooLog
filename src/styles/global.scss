@@ -69,6 +69,8 @@ h4,
 h5,
 h6 {
     font-weight: normal;
+    // 제목이 두 줄로 넘어갈 때 마지막 줄에 한두 단어만 남지 않게
+    text-wrap: balance;
 }
 img {
     max-width: 100%;
@@ -305,6 +307,11 @@ main {
             margin-top: 8px;
             color: $secondary;
             font-size: 14px;
+
+            // 줄을 바꿀 때는 쉼표·가운뎃점 뒤에서 바꾼다
+            span {
+                display: inline-block;
+            }
         }
 
         .more {

@@ -30,10 +30,19 @@
         }
     }
 
+    .blog-name {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
     .blog-desc {
         margin-top: 6px;
         color: $secondary;
         font-size: 14px;
+        // 줄을 바꿀 때는 쉼표 뒤에서 바꾼다 (한 단어만 다음 줄로 떨어지지 않게)
+        span {
+            display: inline-block;
+        }
     }
 
     .label-nav {
@@ -73,7 +82,7 @@
 // 검색창 (블로그 모든 화면 상단)
 .blog-search {
     position: relative;
-    flex: 0 1 280px;
+    flex: 0 0 260px;
 
     input {
         width: 100%;
