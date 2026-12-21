@@ -5,9 +5,24 @@ import { SITE } from "../../site";
 import "../../styles/resume.scss";
 
 const skills = ["HTML/CSS", "JavaScript", "React.js", "Gatsby.js", "Next.js", "React Native"];
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+        "@type": "Person",
+        name: SITE.author,
+        alternateName: SITE.title,
+        jobTitle: "프론트엔드 개발자",
+        url: new URL("/resume/", SITE.url).href,
+        image: new URL("/images/hyunsoo-gray.jpg", SITE.url).href,
+        sameAs: [SITE.github],
+        knowsAbout: skills,
+    },
+};
 ---
 
-<BaseLayout title="Resume" description="프론트엔드 개발자 신현수의 이력서. 경력, 프로젝트, 사이드 프로젝트를 정리했습니다." image="/images/hyunsoo-gray.jpg">
+<BaseLayout title="Resume" description="프론트엔드 개발자 신현수의 이력서. 경력, 프로젝트, 사이드 프로젝트를 정리했습니다." jsonLd={jsonLd}>
     <script slot="head" src="https://kit.fontawesome.com/8a0389c822.js" crossorigin="anonymous"></script>
 
     <div id="container-resume">

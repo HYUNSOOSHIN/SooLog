@@ -43,6 +43,12 @@
             "permanent": true
         },
         {
+            "source": "/search",
+            "has": [{ "type": "host", "value": "blog\\.hyunsooshin\\.com" }],
+            "destination": "https://www.hyunsooshin.com/blog/search/",
+            "permanent": true
+        },
+        {
             "source": "/search/:path*",
             "has": [{ "type": "host", "value": "blog\\.hyunsooshin\\.com" }],
             "destination": "https://www.hyunsooshin.com/blog/",

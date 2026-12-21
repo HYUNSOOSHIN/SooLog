@@ -16,9 +16,13 @@
 ```sh
 pnpm install
 pnpm dev        # http://localhost:8080
-pnpm build      # dist/ 에 정적 사이트 생성
+pnpm build      # dist/ 에 정적 사이트 생성 + 글 검색 색인(dist/pagefind)
 pnpm check      # 타입 점검
 ```
+
+- 글 검색(`/blog/search/`)은 빌드 때 [Pagefind](https://pagefind.app) 가 만든 색인을 브라우저에서 읽는다. `pnpm dev` 에서는 색인이 없어 검색이 안 되니 `pnpm build && pnpm preview` 로 확인한다
+- 공유 미리보기 이미지(1200×630)는 `src/pages/og` 가 빌드 때 글마다 만든다 (`/og/blog/YYYY/MM/slug.png`)
+- 네이버 서치어드바이저 등 소유 확인 태그 값은 `src/site.ts` 의 `SITE.verification` 에 넣는다
 
 배포는 Vercel 이 `master` push 를 보고 자동으로 한다. 리디렉션(`blog.hyunsooshin.com/*` → `www.hyunsooshin.com/blog/*`, 루트 → www)은 `vercel.json` 에 있다.
 

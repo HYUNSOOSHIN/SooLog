@@ -1,10 +1,10 @@
 ---
 import { SITE } from "../site";
 
+// 메뉴가 두 개뿐이라 모바일에서도 햄버거 없이 그대로 보여준다
+// 화면 위에 붙어 있다가, 아래로 읽어 내려가면 숨고 위로 올리면 다시 나타난다
 const path = Astro.url.pathname;
-const links = [
-    { href: "/blog/", label: "Blog", active: path.startsWith("/blog") },
-];
+const inBlog = path.startsWith("/blog");
 ---
 
 <header class="site-header">
@@ -12,37 +12,35 @@ const links = [
         {SITE.title}
     </a>
 
-    <button class="hamburger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-    <div class="nav-backdrop" hidden></div>
-
-    <nav id="site-nav">
-        {links.map((link) => (
-            <a href={link.href} class:list={{ active: link.active }}>
-                {link.label}
-            </a>
-        ))}
-        <a href={SITE.github} target="_blank" rel="noreferrer">
-            Github
-        </a>
+    <nav aria-label="주 메뉴">
+        <a href="/blog/" class:list={{ active: inBlog }}>Blog</a>
+        <a href={SITE.github} target="_blank" rel="noreferrer">Github</a>
     </nav>
 </header>
 
 <script>
-    const button = document.querySelector<HTMLButtonElement>(".site-header .hamburger");
-    const nav = document.getElementById("site-nav");
-    const backdrop = document.querySelector<HTMLDivElement>(".site-header .nav-backdrop");
-    const setOpen = (open: boolean) => {
-        nav?.classList.toggle("open", open);
-        if (backdrop) backdrop.hidden = !open;
-        button?.setAttribute("aria-expanded", String(open));
+    const header = document.querySelector<HTMLElement>(".site-header");
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+        const y = window.scrollY;
+        if (header) {
+            if (y > lastY && y > 120) header.classList.add("hide");
+            else if (y < lastY - 4 || y <= 120) header.classList.remove("hide");
+        }
+        lastY = y;
+        ticking = false;
     };
-    button?.addEventListener("click", () => setOpen(!nav?.classList.contains("open")));
-    backdrop?.addEventListener("click", () => setOpen(false));
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 768) setOpen(false);
-    });
+    window.addEventListener(
+        "scroll",
+        () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        },
+        { passive: true },
+    );
+    // 키보드로 헤더 링크에 오면 다시 보이게
+    header?.addEventListener("focusin", () => header.classList.remove("hide"));
 </script>

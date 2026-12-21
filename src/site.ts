@@ -8,7 +8,14 @@ export const SITE = {
     author: "신현수",
     email: "shs0655@gmail.com",
     github: "https://github.com/HYUNSOOSHIN",
-    image: "/images/hyunsoo.jpg",
+    // 기본 공유 미리보기 이미지 (1200×630, src/pages/og 에서 생성)
+    image: "/og/home.png",
+    // 검색엔진 소유 확인 HTML 태그의 content 값. 비우면 태그를 넣지 않는다
+    // 구글은 도메인 속성(DNS TXT)으로 확인하면 필요 없다. 네이버 서치어드바이저는 HTML 태그 방식 값을 넣는다
+    verification: {
+        google: "",
+        naver: "",
+    },
 } as const;
 
 export const BLOG = {

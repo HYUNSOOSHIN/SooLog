@@ -18,7 +18,7 @@ const href = (n: number) => (n === 1 ? "/blog/" : `/blog/page/${n}/`);
 const title = page === 1 ? BLOG.title : `전체 글 ${page}쪽`;
 ---
 
-<BlogLayout title={title} description={BLOG.description}>
+<BlogLayout title={title} description={page === 1 ? BLOG.description : `${BLOG.title} 전체 글 목록 ${page}쪽. ${BLOG.description}`}>
     <section class="blog-list">
         <h1 class="visually-hidden">{title}</h1>
         <PostList posts={pagePosts} />

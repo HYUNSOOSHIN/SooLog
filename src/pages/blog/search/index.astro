@@ -1,0 +1,117 @@
+---
+import BlogLayout from "../../../layouts/BlogLayout.astro";
+import { BLOG } from "../../../site";
+
+// 글 검색: /blog/search/?q=검색어
+// 정적 사이트라 빌드 때 pagefind 가 만든 색인(/pagefind/)을 브라우저에서 읽어 찾는다
+---
+
+<BlogLayout title="글 검색" description={`${BLOG.title}의 글을 검색합니다.`} noindex>
+    <section class="search-page" aria-live="polite">
+        <h1 id="search-heading">글 검색</h1>
+        <p class="search-status" id="search-status">찾고 싶은 내용을 위 검색창에 입력해 주세요. 예: 연말정산, 근로장려금, 청년</p>
+        <ul class="post-list search-results" id="search-results"></ul>
+    </section>
+</BlogLayout>
+
+<script>
+    type PagefindResult = { data: () => Promise<{ url: string; excerpt: string; meta: Record<string, string>; filters: Record<string, string[]> }> };
+    type Pagefind = {
+        options: (o: Record<string, unknown>) => Promise<void>;
+        search: (q: string) => Promise<{ results: PagefindResult[] } | null>;
+    };
+
+    const input = document.getElementById("blog-search-input") as HTMLInputElement | null;
+    const heading = document.getElementById("search-heading");
+    const status = document.getElementById("search-status");
+    const list = document.getElementById("search-results");
+
+    let pagefind: Pagefind | null = null;
+    async function load(): Promise<Pagefind | null> {
+        if (pagefind) return pagefind;
+        try {
+            const url = "/pagefind/pagefind.js";
+            pagefind = (await import(/* @vite-ignore */ url)) as Pagefind;
+            await pagefind.options({ excerptLength: 40 });
+            return pagefind;
+        } catch {
+            return null;
+        }
+    }
+
+    function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    let seq = 0;
+    async function run(query: string) {
+        const q = query.trim();
+        const mine = ++seq;
+        const next = new URL(location.href);
+        if (q) next.searchParams.set("q", q);
+        else next.searchParams.delete("q");
+        history.replaceState(null, "", next);
+        document.title = q ? `'${q}' 검색 | 어금니금니의 돈 공부` : "글 검색 | 어금니금니의 돈 공부";
+
+        if (!list || !status || !heading) return;
+        if (!q) {
+            heading.textContent = "글 검색";
+            status.textContent = "찾고 싶은 내용을 위 검색창에 입력해 주세요. 예: 연말정산, 근로장려금, 청년";
+            list.replaceChildren();
+            return;
+        }
+
+        heading.textContent = `'${q}' 검색 결과`;
+        status.textContent = "찾는 중…";
+        const pf = await load();
+        if (mine !== seq) return;
+        if (!pf) {
+            status.textContent = "검색을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+            return;
+        }
+
+        const found = await pf.search(q);
+        if (mine !== seq || !found) return;
+        const items = await Promise.all(found.results.slice(0, 30).map((r) => r.data()));
+        if (mine !== seq) return;
+
+        status.textContent = items.length ? `${found.results.length}개 글을 찾았습니다.` : "검색 결과가 없습니다. 다른 낱말로 찾아보세요.";
+        list.replaceChildren(
+            ...items.map((item) => {
+                const li = el("li");
+                const a = el("a");
+                a.href = item.url;
+                a.append(el("h3", undefined, item.meta.title ?? item.url));
+                // excerpt 는 pagefind 가 글 본문을 이스케이프하고 <mark> 만 넣은 HTML 이다
+                const excerpt = el("p", "description");
+                excerpt.innerHTML = item.excerpt;
+                a.append(excerpt);
+                const meta = el("p", "meta");
+                if (item.meta.date) meta.append(el("span", undefined, item.meta.date));
+                if (item.filters.label?.length) meta.append(el("span", "labels", item.filters.label.join(" · ")));
+                a.append(meta);
+                li.append(a);
+                return li;
+            }),
+        );
+    }
+
+    const initial = new URL(location.href).searchParams.get("q") ?? "";
+    if (input) {
+        input.value = initial;
+        let timer = 0;
+        input.addEventListener("input", () => {
+            clearTimeout(timer);
+            timer = window.setTimeout(() => run(input.value), 250);
+        });
+        input.form?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            run(input.value);
+        });
+        if (!initial) input.focus();
+    }
+    run(initial);
+</script>

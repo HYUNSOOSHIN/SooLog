@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PostList from "../components/PostList.astro";
+import PostCard from "../components/PostCard.astro";
 import { getPosts, labelUrl, postsByLabel } from "../lib/posts";
 import { BLOG, SITE } from "../site";
 
@@ -18,29 +18,52 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={SITE.title} description={`${SITE.description} 개발자 신현수의 이력서와 생활 돈 정보 블로그 「${BLOG.title}」`} jsonLd={jsonLd}>
-    <section class="home-intro">
+<BaseLayout title={SITE.title} description={`${SITE.description} 개발자 신현수의 이력서와 생활 돈 정보 블로그 「${BLOG.title}」`} jsonLd={jsonLd} bodyClass="home">
+    <section class="home-intro" slot="hero">
         <a class="profile" href="/resume/" aria-label="이력서 보기">
             <img src="/images/hyunsoo.jpg" alt="신현수 프로필 사진" width="150" height="150" />
         </a>
         <h1>{SITE.title}</h1>
         <p>{SITE.description}</p>
+        {latest.length > 0 && (
+            <a class="scroll-hint" href="#home-blog" aria-label="최신 블로그 글로 내려가기">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </a>
+        )}
     </section>
 
     {latest.length > 0 && (
-        <section class="home-blog">
+        <section class="home-blog" id="home-blog" aria-labelledby="home-blog-title">
             <div class="section-head">
-                <h2>최신 블로그 글</h2>
-                <a href="/blog/">전체 보기</a>
+                <div>
+                    <h2 id="home-blog-title">최신 블로그 글</h2>
+                    <p>{BLOG.title} · {BLOG.description}</p>
+                </div>
+                <a class="more" href="/blog/">
+                    전체 보기 <span aria-hidden="true">→</span>
+                </a>
             </div>
-            <PostList posts={latest} />
-            <p class="home-labels">
-                {labels.map((label) => (
-                    <a href={labelUrl(label.name)}>
-                        {label.name} <span>{label.posts.length}</span>
-                    </a>
+
+            <ul class="post-cards">
+                {latest.map((post) => (
+                    <PostCard post={post} />
                 ))}
-            </p>
+            </ul>
+
+            <nav class="home-labels" aria-label="주제별 글">
+                <h3>주제별로 보기</h3>
+                <ul>
+                    {labels.map((label) => (
+                        <li>
+                            <a href={labelUrl(label.name)}>
+                                {label.name} <span>{label.posts.length}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
         </section>
     )}
 </BaseLayout>
