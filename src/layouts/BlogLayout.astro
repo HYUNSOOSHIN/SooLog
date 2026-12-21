@@ -26,21 +26,32 @@ const path = Astro.url.pathname;
                 </a>
                 <p class="blog-desc">
                     {BLOG.description.split(/(?<=,)\s+/).map((part) => (
-                        <Fragment><span>{part}</span> </Fragment>
+                        <Fragment>
+                            <span>{part}</span>{" "}
+                        </Fragment>
                     ))}
                 </p>
             </div>
         </div>
-        <nav class="label-nav" aria-label="라벨">
-            <a href="/blog/" class:list={{ active: path === "/blog/" || path.startsWith("/blog/page/") }}>
-                전체
-            </a>
-            {LABELS.map((label) => (
-                <a href={labelUrl(label.name)} class:list={{ active: activeLabel === label.name }}>
-                    {label.name}
+        <div class="blog-bar">
+            <nav class="label-nav" aria-label="라벨">
+                <a href="/blog/" class:list={{ active: path === "/blog/" || path.startsWith("/blog/page/") }}>
+                    전체
                 </a>
-            ))}
-        </nav>
+                {LABELS.map((label) => (
+                    <a href={labelUrl(label.name)} class:list={{ active: activeLabel === label.name }}>
+                        {label.name}
+                    </a>
+                ))}
+            </nav>
+            <a class:list={["search-chip", { active: path.startsWith("/blog/search") }]} href="/blog/search/">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"></circle>
+                    <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                </svg>
+                글 검색
+            </a>
+        </div>
     </div>
 
     <slot />

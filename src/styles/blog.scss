@@ -45,8 +45,42 @@
         }
     }
 
+    // 라벨 줄 + 끝에 글 검색 버튼 (라벨이 많아 옆으로 밀려도 검색 버튼은 늘 보이게 밖에 둔다)
+    .blog-bar {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .search-chip {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        margin-left: auto;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: $bg-soft;
+        color: $primary;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background-color 0.2s, color 0.2s;
+
+        &:hover {
+            background: #ebe8fb;
+        }
+
+        &.active {
+            background: $primary;
+            color: $white;
+        }
+    }
+
     .label-nav {
         display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
         gap: 8px;
         overflow-x: auto;
         padding-bottom: 6px;

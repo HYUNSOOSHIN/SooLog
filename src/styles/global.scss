@@ -157,29 +157,6 @@ a {
             color: $primary;
         }
     }
-
-    nav {
-        display: flex;
-        align-items: center;
-    }
-
-    .search-link {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        width: 44px;
-        height: 44px;
-        margin-right: -8px;
-        border-radius: 50%;
-        color: $text;
-
-        &:hover,
-        &.active {
-            background: $bg-soft;
-            color: $primary;
-        }
-    }
-
 }
 
 main {
