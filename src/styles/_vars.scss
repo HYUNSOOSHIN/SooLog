@@ -12,5 +12,5 @@ $mobile: 375px;
 // 제목·로고용 (기존 사이트 글꼴)
 $font-title: "GmarketSansM", sans-serif;
 $font-title-bold: "GmarketSansB", sans-serif;
-// 긴 글 본문용. 한글 가독성을 위해 시스템 글꼴
-$font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+// 본문용 (기존 사이트 글꼴, 못 불러오면 시스템 글꼴)
+$font-body: "GmarketSansL", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
