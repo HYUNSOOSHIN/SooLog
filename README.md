@@ -7,7 +7,7 @@
 | `/` | 소개 + 최신 블로그 글 |
 | `/resume/` | 이력서 |
 | `/blog/` | 블로그 목록 (라벨별: `/blog/label/<slug>/`) |
-| `/blog/YYYY/MM/slug.html` | 블로그 글 (예전 Blogger 주소에 `/blog` 만 붙인 형식) |
+| `/blog/YYYY/MM/slug.html` | 블로그 글 |
 | `/about/` `/privacy/` `/contact/` | 소개 · 개인정보처리방침 · 문의 |
 | `/rss.xml` `/sitemap.xml` `/robots.txt` `/ads.txt` | 피드 · 사이트맵 · 검색엔진 · 애드센스 |
 
@@ -24,7 +24,7 @@ pnpm check      # 타입 점검
 - 공유 미리보기 이미지(1200×630)는 `src/pages/og` 가 빌드 때 글마다 만든다 (`/og/blog/YYYY/MM/slug.png`)
 - 네이버 서치어드바이저 등 소유 확인 태그 값은 `src/site.ts` 의 `SITE.verification` 에 넣는다
 
-배포는 Vercel 이 `master` push 를 보고 자동으로 한다. 리디렉션(`blog.hyunsooshin.com/*` → `www.hyunsooshin.com/blog/*`, 루트 → www)은 `vercel.json` 에 있다.
+배포는 Vercel 이 `master` push 를 보고 자동으로 한다. 리디렉션(루트 → www, 옛 글 주소 → 새 글 주소)은 `vercel.json` 에 있다.
 
 ## 블로그 글 쓰기
 
@@ -64,15 +64,6 @@ draft: false # true 면 빌드에서 빠진다 (개발 서버에서는 보인다
 import Calculator from "../../../../components/calculators/Calculator.tsx";
 
 <Calculator client:visible />
-```
-
-## Blogger 글 이전
-
-```sh
-pnpm blogger:import                  # 공개 피드에서 가져오기 (이미 있는 파일은 건너뜀)
-pnpm blogger:import --xml backup.xml # Blogger 콘텐츠 백업 파일에서 가져오기 (임시글 포함)
-pnpm blogger:import --force          # 이미 있는 파일도 다시 쓰기
-pnpm blogger:import --dry-run        # 파일을 쓰지 않고 결과만 보기
 ```
 
 ## 광고

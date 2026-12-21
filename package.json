@@ -15,8 +15,7 @@
         "build": "astro build && pagefind --site dist",
         "preview": "astro preview --port 8080",
         "check": "astro check",
-        "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,mjs,astro,scss}\"",
-        "blogger:import": "tsx scripts/blogger-import.ts"
+        "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,mjs,astro,scss}\""
     },
     "repository": {
         "type": "git",
@@ -37,15 +36,10 @@
         "@types/node": "^22.20.8",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
-        "@types/turndown": "^5.0.6",
-        "fast-xml-parser": "^5.12.1",
         "pagefind": "^1.6.0",
         "prettier": "^3.10.3",
         "prettier-plugin-astro": "^1.1.2",
         "satori": "0.67.1",
-        "tsx": "^4.23.16",
-        "turndown": "^7.2.5",
-        "turndown-plugin-gfm": "^1.0.2",
         "typescript": "^6.0.3"
     }
 }
