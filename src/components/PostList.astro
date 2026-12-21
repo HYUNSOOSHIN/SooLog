@@ -1,26 +1,38 @@
 ---
+import AdUnit from "./AdUnit.astro";
+import { BLOG } from "../site";
 import { formatDate, postUrl, type Post } from "../lib/posts";
 
 export interface Props {
     posts: Post[];
     /** 설명까지 보여줄지 (홈의 짧은 목록은 false) */
     showDescription?: boolean;
+    /** 5번째 글 뒤에 목록 광고를 넣을지 (블로그 목록·라벨 화면만) */
+    inFeedAd?: boolean;
 }
 
-const { posts, showDescription = true } = Astro.props;
+const { posts, showDescription = true, inFeedAd = false } = Astro.props;
+const adAfter = inFeedAd && BLOG.adSlots.listInFeed && posts.length > 5 ? 5 : -1;
 ---
 
 <ul class="post-list">
-    {posts.map((post) => (
-        <li>
-            <a href={postUrl(post)}>
-                <h3>{post.data.title}</h3>
-                {showDescription && <p class="description">{post.data.description}</p>}
-                <p class="meta">
-                    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-                    <span class="labels">{post.data.labels.join(" · ")}</span>
-                </p>
-            </a>
-        </li>
+    {posts.map((post, i) => (
+        <Fragment>
+            {i === adAfter && (
+                <li class="ad-row">
+                    <AdUnit place="listInFeed" />
+                </li>
+            )}
+            <li>
+                <a href={postUrl(post)}>
+                    <h3>{post.data.title}</h3>
+                    {showDescription && <p class="description">{post.data.description}</p>}
+                    <p class="meta">
+                        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                        <span class="labels">{post.data.labels.join(" · ")}</span>
+                    </p>
+                </a>
+            </li>
+        </Fragment>
     ))}
 </ul>

@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import PostList from "../../components/PostList.astro";
+import AdUnit from "../../components/AdUnit.astro";
 import { formatDate, getPosts, labelUrl, postUrl, relatedPosts } from "../../lib/posts";
 import { BLOG, SITE } from "../../site";
 
@@ -102,6 +103,9 @@ const jsonLd = [
             <Content />
         </div>
 
+        <AdUnit place="postIntro" kind="inArticle" moveTo="intro" />
+        <AdUnit place="postMiddle" kind="inArticle" moveTo="middle" />
+
         {tags.length > 0 && (
             <ul class="post-tags" aria-label="키워드">
                 {tags.map((tag) => (
@@ -115,6 +119,8 @@ const jsonLd = [
             고치겠습니다.
         </p>
     </article>
+
+    <AdUnit place="postEnd" />
 
     {(older || newer) && (
         <nav class="post-nav" aria-label="이전 글과 다음 글">
@@ -142,6 +148,36 @@ const jsonLd = [
 </BlogLayout>
 
 <script>
+    // 본문 사이 광고: 도입부 뒤(첫 소제목 앞)와 가운데 소제목 앞으로 옮긴 뒤 부른다
+    // 소제목이 모자라면 그 광고는 넣지 않는다 (글이 짧은데 광고만 많아지지 않게)
+    {
+        const headings = [...document.querySelectorAll<HTMLElement>(".prose > h2")];
+        const targets: Record<string, HTMLElement | undefined> = {
+            intro: headings[0],
+            middle: headings.length >= 4 ? headings[Math.floor(headings.length / 2)] : undefined,
+        };
+        const placed: HTMLElement[] = [];
+        for (const ad of document.querySelectorAll<HTMLElement>(".ad-unit[data-ad-move]")) {
+            const target = targets[ad.dataset.adMove ?? ""];
+            if (!target) {
+                ad.remove();
+                continue;
+            }
+            target.before(ad);
+            ad.hidden = false;
+            placed.push(ad);
+        }
+        // 자리를 다 옮긴 뒤에 부른다. 한 칸이 실패해도 나머지는 계속
+        const w = window as unknown as { adsbygoogle?: unknown[] };
+        for (const _ of placed) {
+            try {
+                (w.adsbygoogle = w.adsbygoogle || []).push({});
+            } catch {
+                // 광고를 못 불러와도 글 읽기에는 영향 없음
+            }
+        }
+    }
+
     // 목차: 지금 읽는 소제목을 표시한다 (기존 사이트 목차처럼)
     const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
     const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter((el): el is HTMLElement => el !== null);

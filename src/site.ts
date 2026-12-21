@@ -14,7 +14,7 @@ export const SITE = {
     // 구글은 도메인 속성(DNS TXT)으로 확인하면 필요 없다. 네이버 서치어드바이저는 HTML 태그 방식 값을 넣는다
     verification: {
         google: "",
-        naver: "",
+        naver: "5539af620df65fdc0798b833fa2c66a62ce6816f",
     },
 } as const;
 
@@ -22,8 +22,20 @@ export const BLOG = {
     title: "어금니금니의 돈 공부",
     author: "어금니금니",
     description: "몰라서 못 받은 지원금, 몰라서 더 낸 세금이 아까워서 쓰는 생활 돈 정보 블로그",
-    // 애드센스 광고는 /blog 아래에만 넣는다
+    // 애드센스 광고는 /blog 아래에만 넣는다 (계정 확인용 meta 태그는 모든 페이지에)
     adsenseClient: "ca-pub-5441820491374311",
+    // 직접 배치하는 광고 단위 ID (애드센스 > 광고 > 광고 단위별 에서 만든 data-ad-slot 숫자)
+    // 비어 있으면 그 자리에 아무것도 넣지 않는다. 자동 광고만 쓸 때는 모두 비워 둔다
+    adSlots: {
+        /** 글 도입부 뒤, 첫 소제목 앞 (인아티클) */
+        postIntro: "",
+        /** 글 중간 소제목 앞 (인아티클, 소제목 4개 이상인 글만) */
+        postMiddle: "",
+        /** 글 본문 끝, 이전·다음 글 앞 (디스플레이) */
+        postEnd: "",
+        /** 글 목록 5번째 글 뒤 (디스플레이) */
+        listInFeed: "",
+    },
     pageSize: 20,
 } as const;
 

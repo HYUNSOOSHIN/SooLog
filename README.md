@@ -77,4 +77,15 @@ pnpm blogger:import --dry-run        # 파일을 쓰지 않고 결과만 보기
 
 ## 광고
 
-애드센스 스크립트는 `src/layouts/BlogLayout.astro` 에만 있다 (홈·이력서에는 광고 없음). `public/ads.txt` 는 내용을 바꾸지 않는다.
+- 애드센스 스크립트는 `src/layouts/BlogLayout.astro` 에만 있다 (홈·이력서·소개에는 광고 없음). 계정 확인용 `<meta name="google-adsense-account">` 는 모든 페이지에 있다
+- `public/ads.txt` 는 내용을 바꾸지 않는다
+- 직접 배치 광고 자리는 4곳이고, `src/site.ts` 의 `BLOG.adSlots` 에 광고 단위 ID 를 넣은 자리만 켜진다 (비어 있으면 아무것도 안 그림)
+
+| 자리 | 키 | 형식 | 조건 |
+|---|---|---|---|
+| 글 도입부 뒤, 첫 소제목 앞 | `postIntro` | 인아티클 | 소제목이 있을 때 |
+| 글 가운데 소제목 앞 | `postMiddle` | 인아티클 | 소제목 4개 이상 |
+| 본문 끝, 이전·다음 글 앞 | `postEnd` | 디스플레이 | 항상 |
+| 글 목록 5번째 글 뒤 | `listInFeed` | 디스플레이 | 블로그 목록·라벨 화면, 글 6개 이상 |
+
+광고가 채워지지 않으면 칸째 숨긴다. 메뉴·버튼 바로 옆, 첫 화면 맨 위, 홈에는 넣지 않는다(실수 클릭·사용자 경험).

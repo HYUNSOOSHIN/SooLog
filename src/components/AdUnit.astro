@@ -1,0 +1,27 @@
+---
+import { BLOG } from "../site";
+
+// 직접 배치하는 애드센스 광고 한 칸. site.ts 의 BLOG.adSlots 에 ID 가 없으면 아무것도 그리지 않는다
+export interface Props {
+    place: keyof typeof BLOG.adSlots;
+    /** inArticle: 글 본문 사이 (fluid), display: 반응형 디스플레이 */
+    kind?: "inArticle" | "display";
+    /** 본문 소제목 앞으로 옮길 자리 (intro: 첫 소제목 앞, middle: 가운데 소제목 앞). 옮긴 뒤 글 화면 스크립트가 광고를 부른다 */
+    moveTo?: "intro" | "middle";
+}
+
+const { place, kind = "display", moveTo } = Astro.props;
+const id = BLOG.adSlots[place];
+---
+
+{id && (
+    <aside class="ad-unit" aria-label="광고" data-ad-place={place} data-ad-move={moveTo} hidden={Boolean(moveTo)}>
+        <span class="ad-label">광고</span>
+        {kind === "inArticle" ? (
+            <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-client={BLOG.adsenseClient} data-ad-slot={id} data-ad-layout="in-article" data-ad-format="fluid" />
+        ) : (
+            <ins class="adsbygoogle" style="display:block" data-ad-client={BLOG.adsenseClient} data-ad-slot={id} data-ad-format="auto" data-full-width-responsive="true" />
+        )}
+        {!moveTo && <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>}
+    </aside>
+)}

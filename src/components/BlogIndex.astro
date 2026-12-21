@@ -21,7 +21,7 @@ const title = page === 1 ? BLOG.title : `전체 글 ${page}쪽`;
 <BlogLayout title={title} description={page === 1 ? BLOG.description : `${BLOG.title} 전체 글 목록 ${page}쪽. ${BLOG.description}`}>
     <section class="blog-list">
         <h1 class="visually-hidden">{title}</h1>
-        <PostList posts={pagePosts} />
+        <PostList posts={pagePosts} inFeedAd />
         <Pagination current={page} total={total} href={href} />
     </section>
 </BlogLayout>

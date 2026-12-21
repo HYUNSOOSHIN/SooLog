@@ -41,7 +41,7 @@ const jsonLd = {
                     <h2 id="home-blog-title">최신 블로그 글</h2>
                     <p class="section-desc">
                         {[`${BLOG.title} ·`, ...BLOG.description.split(/(?<=,)\s+/)].map((part) => (
-                            <span>{part} </span>
+                            <Fragment><span>{part}</span> </Fragment>
                         ))}
                     </p>
                 </div>

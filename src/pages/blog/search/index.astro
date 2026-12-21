@@ -7,9 +7,25 @@ import { BLOG } from "../../../site";
 ---
 
 <BlogLayout title="글 검색" description={`${BLOG.title}의 글을 검색합니다.`} noindex>
-    <section class="search-page" aria-live="polite">
+    <section class="search-page">
         <h1 id="search-heading">글 검색</h1>
-        <p class="search-status" id="search-status">찾고 싶은 내용을 위 검색창에 입력해 주세요. 예: 연말정산, 근로장려금, 청년</p>
+        <form class="search-form" action="/blog/search/" method="get" role="search">
+            <label class="visually-hidden" for="search-input">블로그 글 검색</label>
+            <svg class="search-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+                <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+            </svg>
+            <input id="search-input" type="search" name="q" placeholder="어떤 돈 정보를 찾으세요?" autocomplete="off" enterkeyhint="search" />
+        </form>
+        <p class="search-hint">
+            자주 찾는 말
+            {["연말정산", "근로장려금", "의료비", "청년", "국민연금", "카드 공제"].map((word) => (
+                <a href={`/blog/search/?q=${encodeURIComponent(word)}`} data-word={word}>
+                    {word}
+                </a>
+            ))}
+        </p>
+        <p class="search-status" id="search-status" aria-live="polite"></p>
         <ul class="post-list search-results" id="search-results"></ul>
     </section>
 </BlogLayout>
@@ -21,8 +37,8 @@ import { BLOG } from "../../../site";
         search: (q: string) => Promise<{ results: PagefindResult[] } | null>;
     };
 
-    const input = document.getElementById("blog-search-input") as HTMLInputElement | null;
-    const heading = document.getElementById("search-heading");
+    const input = document.getElementById("search-input") as HTMLInputElement | null;
+    const hint = document.querySelector<HTMLElement>(".search-hint");
     const status = document.getElementById("search-status");
     const list = document.getElementById("search-results");
 
@@ -56,15 +72,14 @@ import { BLOG } from "../../../site";
         history.replaceState(null, "", next);
         document.title = q ? `'${q}' 검색 | 어금니금니의 돈 공부` : "글 검색 | 어금니금니의 돈 공부";
 
-        if (!list || !status || !heading) return;
+        if (!list || !status) return;
+        hint?.toggleAttribute("hidden", Boolean(q));
         if (!q) {
-            heading.textContent = "글 검색";
-            status.textContent = "찾고 싶은 내용을 위 검색창에 입력해 주세요. 예: 연말정산, 근로장려금, 청년";
+            status.textContent = "";
             list.replaceChildren();
             return;
         }
 
-        heading.textContent = `'${q}' 검색 결과`;
         status.textContent = "찾는 중…";
         const pf = await load();
         if (mine !== seq) return;
@@ -78,7 +93,7 @@ import { BLOG } from "../../../site";
         const items = await Promise.all(found.results.slice(0, 30).map((r) => r.data()));
         if (mine !== seq) return;
 
-        status.textContent = items.length ? `${found.results.length}개 글을 찾았습니다.` : "검색 결과가 없습니다. 다른 낱말로 찾아보세요.";
+        status.textContent = items.length ? `'${q}' 검색 결과 ${found.results.length}개` : `'${q}'에 맞는 글이 없습니다. 다른 낱말로 찾아보세요.`;
         list.replaceChildren(
             ...items.map((item) => {
                 const li = el("li");
@@ -112,6 +127,14 @@ import { BLOG } from "../../../site";
             run(input.value);
         });
         if (!initial) input.focus();
+        // 자주 찾는 말: 화면을 다시 불러오지 않고 바로 찾는다
+        for (const a of document.querySelectorAll<HTMLAnchorElement>(".search-hint a")) {
+            a.addEventListener("click", (e) => {
+                e.preventDefault();
+                input.value = a.dataset.word ?? "";
+                run(input.value);
+            });
+        }
     }
     run(initial);
 </script>

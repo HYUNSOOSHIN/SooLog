@@ -19,6 +19,6 @@ const { name, posts } = Astro.props;
 <BlogLayout title={`${name} 글 모음`} description={`${BLOG.title}의 ${name} 글 ${posts.length}개`} activeLabel={name} noindex={posts.length === 0}>
     <section class="blog-list">
         <h1>{name}</h1>
-        {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">아직 이 라벨의 글이 없습니다.</p>}
+        {posts.length > 0 ? <PostList posts={posts} inFeedAd /> : <p class="empty">아직 이 라벨의 글이 없습니다.</p>}
     </section>
 </BlogLayout>
