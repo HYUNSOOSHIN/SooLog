@@ -37,7 +37,19 @@
             "permanent": true
         },
         {
+            "source": "/feeds/:path*/",
+            "has": [{ "type": "host", "value": "blog\\.hyunsooshin\\.com" }],
+            "destination": "https://www.hyunsooshin.com/rss.xml",
+            "permanent": true
+        },
+        {
             "source": "/search/:path*",
+            "has": [{ "type": "host", "value": "blog\\.hyunsooshin\\.com" }],
+            "destination": "https://www.hyunsooshin.com/blog/",
+            "permanent": true
+        },
+        {
+            "source": "/search/:path*/",
             "has": [{ "type": "host", "value": "blog\\.hyunsooshin\\.com" }],
             "destination": "https://www.hyunsooshin.com/blog/",
             "permanent": true
@@ -46,6 +58,12 @@
             "source": "/",
             "has": [{ "type": "host", "value": "blog\\.hyunsooshin\\.com" }],
             "destination": "https://www.hyunsooshin.com/blog/",
+            "permanent": true
+        },
+        {
+            "source": "/:path*/",
+            "has": [{ "type": "host", "value": "blog\\.hyunsooshin\\.com" }],
+            "destination": "https://www.hyunsooshin.com/blog/:path*/",
             "permanent": true
         },
         {
