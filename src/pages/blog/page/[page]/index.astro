@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogIndex from "../../../../components/BlogIndex.astro";
+import { getPosts } from "../../../../lib/posts";
+import { BLOG } from "../../../../site";
+
+export const getStaticPaths = (async () => {
+    const posts = await getPosts();
+    const total = Math.ceil(posts.length / BLOG.pageSize);
+    // 1쪽은 /blog/ 이므로 2쪽부터 만든다
+    return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({
+        params: { page: String(i + 2) },
+        props: { posts },
+    }));
+}) satisfies GetStaticPaths;
+
+const { posts } = Astro.props;
+const page = Number(Astro.params.page);
+---
+
+<BlogIndex posts={posts} page={page} />

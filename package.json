@@ -1,60 +1,48 @@
 {
-  "name": "soolog",
-  "private": true,
-  "description": "개인 블로그 겸 포트폴리오",
-  "version": "0.1.0",
-  "author": "HYUNSOOSHIN",
-  "dependencies": {
-    "gatsby": "^5.12.9",
-    "gatsby-adapter-netlify": "^1.0.3",
-    "gatsby-plugin-feed": "^5.12.3",
-    "gatsby-plugin-image": "^3.12.3",
-    "gatsby-plugin-manifest": "^5.12.3",
-    "gatsby-plugin-offline": "^6.12.3",
-    "gatsby-plugin-sass": "^6.12.3",
-    "gatsby-plugin-sharp": "^5.12.3",
-    "gatsby-remark-autolink-headers": "^6.12.3",
-    "gatsby-remark-copy-linked-files": "^6.12.0",
-    "gatsby-remark-images": "^7.12.3",
-    "gatsby-remark-prismjs": "^7.12.0",
-    "gatsby-remark-responsive-iframe": "^6.12.0",
-    "gatsby-remark-smartypants": "^6.12.0",
-    "gatsby-source-filesystem": "^5.12.1",
-    "gatsby-transformer-remark": "^6.12.3",
-    "gatsby-transformer-sharp": "^5.12.3",
-    "prismjs": "^1.28.0",
-    "prop-types": "^15.8.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "sass": "^1.52.2"
-  },
-  "devDependencies": {
-    "eslint": "^8.16.0",
-    "eslint-config-prettier": "^8.5.0",
-    "eslint-plugin-jsx-a11y": "^6.5.1",
-    "eslint-plugin-prettier": "^4.0.0",
-    "eslint-plugin-react": "^7.30.0",
-    "eslint-plugin-react-hooks": "^4.5.0",
-    "prettier": "^2.6.2"
-  },
-  "keywords": [
-    "gatsby"
-  ],
-  "license": "0BSD",
-  "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop -p 8080",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,css}\"",
-    "start": "gatsby develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/HYUNSOOSHIN/sooLog"
-  },
-  "bugs": {
-    "url": "https://github.com/HYUNSOOSHIN/sooLog/issues"
-  }
+    "name": "soolog",
+    "private": true,
+    "description": "개인 사이트 겸 블로그(어금니금니의 돈 공부)",
+    "version": "1.0.0",
+    "type": "module",
+    "author": "HYUNSOOSHIN",
+    "license": "0BSD",
+    "packageManager": "pnpm@12.30.1",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "dev": "astro dev --port 8080",
+        "build": "astro build",
+        "preview": "astro preview --port 8080",
+        "check": "astro check",
+        "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,mjs,astro,scss}\"",
+        "blogger:import": "tsx scripts/blogger-import.ts"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/HYUNSOOSHIN/SooLog"
+    },
+    "dependencies": {
+        "@astrojs/mdx": "^8.2.0",
+        "@astrojs/react": "^7.1.10",
+        "@astrojs/rss": "^4.0.20",
+        "astro": "^7.5.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "sass": "^2.2.0"
+    },
+    "devDependencies": {
+        "@astrojs/check": "^0.9.12",
+        "@types/node": "^22.20.8",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "@types/turndown": "^5.0.6",
+        "fast-xml-parser": "^5.12.1",
+        "prettier": "^3.10.3",
+        "prettier-plugin-astro": "^1.1.2",
+        "tsx": "^4.23.16",
+        "turndown": "^7.2.5",
+        "turndown-plugin-gfm": "^1.0.2",
+        "typescript": "^6.0.3"
+    }
 }

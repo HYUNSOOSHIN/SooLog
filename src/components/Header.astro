@@ -1,0 +1,49 @@
+---
+import { SITE } from "../site";
+
+const path = Astro.url.pathname;
+const links = [
+    { href: "/blog/", label: "Blog", active: path.startsWith("/blog") },
+    { href: "/resume/", label: "Resume", active: path.startsWith("/resume") },
+];
+---
+
+<header class="site-header">
+    <a class="title" href="/">
+        {SITE.title}
+    </a>
+
+    <button class="hamburger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="nav-backdrop" hidden></div>
+
+    <nav id="site-nav">
+        {links.map((link) => (
+            <a href={link.href} class:list={{ active: link.active }}>
+                {link.label}
+            </a>
+        ))}
+        <a href={SITE.github} target="_blank" rel="noreferrer">
+            Github
+        </a>
+    </nav>
+</header>
+
+<script>
+    const button = document.querySelector<HTMLButtonElement>(".site-header .hamburger");
+    const nav = document.getElementById("site-nav");
+    const backdrop = document.querySelector<HTMLDivElement>(".site-header .nav-backdrop");
+    const setOpen = (open: boolean) => {
+        nav?.classList.toggle("open", open);
+        if (backdrop) backdrop.hidden = !open;
+        button?.setAttribute("aria-expanded", String(open));
+    };
+    button?.addEventListener("click", () => setOpen(!nav?.classList.contains("open")));
+    backdrop?.addEventListener("click", () => setOpen(false));
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) setOpen(false);
+    });
+</script>

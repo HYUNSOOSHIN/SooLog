@@ -1,0 +1,32 @@
+---
+import Seo from "../components/Seo.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import type { Props as SeoProps } from "../components/Seo.astro";
+import "../styles/global.scss";
+
+// 홈·이력서·소개 등 기본 레이아웃. 광고 스크립트를 넣지 않는다 (광고는 BlogLayout 에만)
+export type Props = SeoProps & { bodyClass?: string };
+
+const { bodyClass, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="alternate" type="application/rss+xml" title="어금니금니의 돈 공부" href="/rss.xml" />
+        <link rel="sitemap" href="/sitemap.xml" />
+        <Seo {...seo} />
+        <slot name="head" />
+    </head>
+    <body class={bodyClass}>
+        <Header />
+        <main>
+            <slot />
+        </main>
+        <Footer />
+    </body>
+</html>

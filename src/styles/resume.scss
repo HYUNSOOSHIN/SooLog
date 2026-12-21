@@ -1,0 +1,360 @@
+@use "vars" as *;
+
+// 이력서 (기존 Gatsby page.scss 의 #container-resume 를 옮김)
+
+#container-resume {
+    font-family: "GmarketSansL", sans-serif;
+    word-break: keep-all;
+}
+
+#container-resume {
+    h1 {
+        font-size: 45px;
+        font-family: $font-title;
+        line-height: 1.2;
+        white-space: pre-line;
+        word-break: keep-all;
+    }
+
+    hr {
+        margin: 50px 0;
+    }
+
+    section {
+        margin-bottom: 60px;
+
+        h2 {
+            font-size: 40px;
+            font-family: $font-title;
+
+            .dot {
+                color: $primary;
+                font-size: 40px;
+            }
+        }
+
+        div.content-view {
+            margin-top: 40px;
+
+            p {
+                font-size: 18px;
+            }
+        }
+    }
+
+    section.introduce {
+        div.flex-view {
+            display: flex;
+            align-items: center;
+        }
+
+        div.img-wrapper {
+            position: relative;
+            width: 350px;
+            margin-right: 50px;
+
+            &::after {
+                content: "";
+                display: block;
+                padding-bottom: 100%;
+            }
+
+            img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border-radius: 8px;
+                object-fit: cover;
+            }
+        }
+
+        div.info-view {
+            h3 {
+                margin: 20px 0;
+                color: $primary;
+                font-size: 30px;
+                font-family: $font-title;
+            }
+
+            div.content-box {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+
+                i {
+                    display: flex;
+                    justify-content: center;
+                    width: 18px;
+                    height: 18px;
+                    font-size: 16px;
+                }
+
+                .content {
+                    margin-left: 10px;
+                    color: $black;
+                    font-size: 16px;
+                }
+
+                a {
+                    text-decoration: none;
+                    border-bottom: 1px solid $border;
+                }
+            }
+        }
+    }
+
+    section.experience {
+        .experience-item {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid $border;
+
+            &:last-child {
+                margin-bottom: 0;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+            a {
+                color: $black;
+                text-decoration: none;
+
+                & > span {
+                    display: inline-block;
+                    margin-bottom: 6px;
+                    border-bottom: 1px solid $white;
+                    font-size: 30px;
+                    font-family: $font-title;
+
+                    &:hover {
+                        border-bottom: 1px solid $border;
+                    }
+                }
+            }
+
+            h3 {
+                font-size: 30px;
+                font-family: $font-title;
+                margin-bottom: 6px;
+            }
+
+            p.description {
+                margin-bottom: 18px;
+                font-size: 16px;
+            }
+
+            div.flex-view {
+                display: flex;
+
+                div.left {
+                    width: 250px;
+
+                    p.position {
+                        margin-bottom: 8px;
+                        font-size: 20px;
+                        font-family: $font-title;
+                    }
+
+                    p.period {
+                        font-size: 20px;
+                    }
+                }
+
+                div.right {
+                    flex: 1;
+
+                    li {
+                        margin-bottom: 8px;
+                        font-size: 20px;
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+                    }
+                }
+            }
+
+            div.project-view {
+                .project-item {
+                    margin-bottom: 20px;
+
+                    &:first-child {
+                        margin-top: 25px;
+                    }
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+
+                    .title {
+                        margin-bottom: 8px;
+                        font-size: 18px;
+                        font-family: $font-title;
+
+                        span.dot {
+                            color: $primary;
+                        }
+
+                        span.description {
+                            color: $secondary;
+                            font-size: 16px;
+                            font-family: "GmarketSansL", sans-serif;
+                        }
+                    }
+
+                    .what-did-i-do {
+                        font-size: 16px;
+                        font-family: "GmarketSansL", sans-serif;
+                        line-height: 1.4;
+                        white-space: pre-wrap;
+                    }
+                }
+            }
+        }
+    }
+
+    section.skill {
+        li {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+    }
+
+    section.sideproject {
+        .project-item {
+            margin-bottom: 50px;
+
+            &:last-child {
+                margin: 0;
+            }
+
+            div.flex-view {
+                display: flex;
+                align-items: center;
+                margin-bottom: 8px;
+            }
+
+            h4 {
+                color: $black;
+                font-size: 20px;
+                font-family: $font-title;
+            }
+
+            a {
+                height: 20px;
+                margin-left: 12px;
+
+                i {
+                    color: #dbdbdb;
+                    font-size: 18px;
+                }
+
+                &:hover {
+                    i {
+                        color: #000000;
+                    }
+                }
+            }
+
+            p.description {
+                margin-bottom: 8px;
+                color: $black;
+                font-size: 16px;
+            }
+
+            div.img-wrapper {
+                position: relative;
+                width: 350px;
+                margin-right: 50px;
+
+                &::after {
+                    content: "";
+                    display: block;
+                    padding-bottom: 100%;
+                }
+
+                img {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    border: 1px solid #f0f0f0;
+                    border-radius: 8px;
+                    object-fit: contain;
+                }
+            }
+
+            ul {
+                margin-top: 8px;
+
+                li {
+                    font-size: 16px;
+                    line-height: 1.5;
+                }
+            }
+        }
+    }
+
+    section.education {
+    }
+}
+
+@media (max-width: $tablet) {
+    #container-resume {
+        h1 {
+            font-size: 35px;
+        }
+
+        section.introduce {
+            div.flex-view {
+                flex-direction: column;
+            }
+
+            div.img-wrapper {
+                width: 100%;
+                margin: 0;
+            }
+
+            div.info-view {
+                width: 100%;
+            }
+        }
+
+        section.experience {
+            div.flex-view {
+                flex-direction: column;
+
+                div.right {
+                    margin-top: 30px;
+                }
+            }
+        }
+
+        section.skill {
+        }
+
+        section.sideproject {
+        }
+
+        section.education {
+        }
+    }
+}
+
+@media (max-width: $mobile) {
+    #container-resume {
+        h1 {
+            font-size: 30px;
+        }
+
+        section.sideproject {
+            .project-item {
+                div.img-wrapper {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,162 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { sideProjects, workExperiences } from "../../data/resume";
+import { SITE } from "../../site";
+import "../../styles/resume.scss";
+
+const skills = ["HTML/CSS", "JavaScript", "React.js", "Gatsby.js", "Next.js", "React Native"];
+---
+
+<BaseLayout title="Resume" description="프론트엔드 개발자 신현수의 이력서. 경력, 프로젝트, 사이드 프로젝트를 정리했습니다." image="/images/hyunsoo-gray.jpg">
+    <script slot="head" src="https://kit.fontawesome.com/8a0389c822.js" crossorigin="anonymous"></script>
+
+    <div id="container-resume">
+        <h1>{`안녕하세요.\n하고 싶은 거 하고 싶은 프론트엔드 개발자,\n신현수입니다.`}</h1>
+
+        <hr />
+
+        <section class="introduce">
+            <h2>
+                Introduce<span class="dot">.</span>
+            </h2>
+            <div class="content-view">
+                <div class="flex-view">
+                    <div class="img-wrapper">
+                        <img src="/images/hyunsoo-gray.jpg" alt="신현수 사진" />
+                    </div>
+                    <div class="info-view">
+                        <h3>Info</h3>
+                        <div class="content-box">
+                            <i class="fa-solid fa-user"></i>
+                            <p class="content">신현수</p>
+                        </div>
+                        <div class="content-box">
+                            <i class="fa-solid fa-m"></i>
+                            <p class="content">ISTP</p>
+                        </div>
+                        <h3>Contact</h3>
+                        <div class="content-box">
+                            <i class="fa-solid fa-square-envelope"></i>
+                            <p class="content">{SITE.email}</p>
+                        </div>
+                        <div class="content-box">
+                            <i class="fa-brands fa-github"></i>
+                            <a class="content" href={SITE.github} target="_blank" rel="noreferrer">
+                                {SITE.github}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="experience">
+            <h2>
+                Work Experience<span class="dot">.</span>
+            </h2>
+            <div class="content-view">
+                {workExperiences.map((company) => (
+                    <div class="experience-item">
+                        <a href={company.companySiteUrl} target="_blank" rel="noreferrer" title="홈 페이지">
+                            <span>{company.companyName}</span>
+                        </a>
+                        <p class="description">{company.description}</p>
+                        <div class="flex-view">
+                            <div class="left">
+                                <p class="position">{company.position}</p>
+                                <p class="period">{company.period}</p>
+                            </div>
+                            <div class="right">
+                                <ul>
+                                    {company.summaries.map((summary) => (
+                                        <li>• {summary}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="project-view">
+                            {company.projects.map((project) => (
+                                <div class="project-item">
+                                    <p class="title">
+                                        <span class="dot">•</span> {project.title} <span class="description">{project.description}</span>
+                                    </p>
+                                    {project.whatdidido.map((item) => (
+                                        <p class="what-did-i-do">&nbsp; • {item}</p>
+                                    ))}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section class="skill">
+            <h2>
+                Skill<span class="dot">.</span>
+            </h2>
+            <div class="content-view">
+                <ul>
+                    {skills.map((skill) => (
+                        <li>• {skill}</li>
+                    ))}
+                </ul>
+            </div>
+        </section>
+
+        <section class="sideproject">
+            <h2>
+                Side Project<span class="dot">.</span>
+            </h2>
+            <div class="content-view">
+                {sideProjects.map((item) => (
+                    <div class="project-item">
+                        <div class="flex-view">
+                            <h4>{item.title}</h4>
+                            {item.links.demo && (
+                                <a href={item.links.demo} target="_blank" rel="noreferrer" title="Demo">
+                                    <i class="fa-solid fa-desktop" />
+                                </a>
+                            )}
+                            {item.links.github && (
+                                <a href={item.links.github} target="_blank" rel="noreferrer" title="Github">
+                                    <i class="fa-brands fa-github" />
+                                </a>
+                            )}
+                            {item.links.android && (
+                                <a href={item.links.android} target="_blank" rel="noreferrer" title="Play Store">
+                                    <i class="fa-brands fa-google-play" />
+                                </a>
+                            )}
+                            {item.links.ios && (
+                                <a href={item.links.ios} target="_blank" rel="noreferrer" title="App Store">
+                                    <i class="fa-brands fa-app-store-ios" />
+                                </a>
+                            )}
+                        </div>
+                        <p class="description">{item.subject}</p>
+                        {item.img && (
+                            <div class="img-wrapper">
+                                <img src={item.img} alt={`${item.title} 화면`} loading="lazy" />
+                            </div>
+                        )}
+                        <ul>
+                            {item.descriptionList.map((line) => (
+                                <li>• {line}</li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section class="education">
+            <h2>
+                Education<span class="dot">.</span>
+            </h2>
+            <div class="content-view">
+                <p>2014.03-2020.02 한성대학교 정보시스템공학</p>
+            </div>
+        </section>
+    </div>
+</BaseLayout>

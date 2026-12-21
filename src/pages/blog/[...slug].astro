@@ -1,0 +1,92 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import PostList from "../../components/PostList.astro";
+import { formatDate, getPosts, labelUrl, postUrl, relatedPosts } from "../../lib/posts";
+import { BLOG, SITE } from "../../site";
+
+// 글 상세: /blog/2026/12/slug.html (Blogger 주소에 /blog 만 붙인 형식)
+export const getStaticPaths = (async () => {
+    const posts = await getPosts();
+    return posts.map((post) => ({
+        params: { slug: post.id },
+        props: { post, related: relatedPosts(posts, post) },
+    }));
+}) satisfies GetStaticPaths;
+
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, labels, tags } = post.data;
+const url = new URL(postUrl(post), SITE.url).href;
+
+const jsonLd = [
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: title,
+        description,
+        datePublished: pubDate.toISOString(),
+        dateModified: (updatedDate ?? pubDate).toISOString(),
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        url,
+        inLanguage: "ko-KR",
+        articleSection: labels,
+        keywords: [...labels, ...tags].join(", "),
+        author: { "@type": "Person", name: BLOG.author, url: new URL("/about/", SITE.url).href },
+        publisher: { "@type": "Person", name: SITE.author, url: SITE.url },
+        image: new URL(SITE.image, SITE.url).href,
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: BLOG.title, item: new URL("/blog/", SITE.url).href },
+            { "@type": "ListItem", position: 2, name: labels[0], item: new URL(labelUrl(labels[0]), SITE.url).href },
+            { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+    },
+];
+---
+
+<BlogLayout title={title} description={description} type="article" publishedTime={pubDate} modifiedTime={updatedDate} jsonLd={jsonLd} activeLabel={labels[0]}>
+    <article class="post">
+        <header class="post-header">
+            <p class="post-labels">
+                {labels.map((label) => (
+                    <a href={labelUrl(label)}>{label}</a>
+                ))}
+            </p>
+            <h1>{title}</h1>
+            <p class="post-meta">
+                <span>{BLOG.author}</span>
+                <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+                {updatedDate && <span>(수정 {formatDate(updatedDate)})</span>}
+            </p>
+        </header>
+
+        <div class="prose">
+            <Content />
+        </div>
+
+        {tags.length > 0 && (
+            <ul class="post-tags" aria-label="키워드">
+                {tags.map((tag) => (
+                    <li>#{tag}</li>
+                ))}
+            </ul>
+        )}
+
+        <p class="post-disclaimer">
+            이 글은 작성일 기준 공식 자료를 바탕으로 정리했습니다. 제도와 금액은 바뀔 수 있으니 신청 전에 해당 기관 안내를 꼭 확인해 주세요. 잘못된 내용은 <a href="/contact/">문의</a>로 알려주시면
+            고치겠습니다.
+        </p>
+    </article>
+
+    {related.length > 0 && (
+        <aside class="related">
+            <h2>같은 주제의 글</h2>
+            <PostList posts={related} showDescription={false} />
+        </aside>
+    )}
+</BlogLayout>

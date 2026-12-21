@@ -1,0 +1,13 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import type { Props as BaseProps } from "./BaseLayout.astro";
+
+// 소개·개인정보처리방침·문의처럼 글만 있는 페이지
+export type Props = BaseProps;
+---
+
+<BaseLayout {...Astro.props}>
+    <article class="page prose">
+        <slot />
+    </article>
+</BaseLayout>

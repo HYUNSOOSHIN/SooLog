@@ -1,37 +1,76 @@
 # SOOLOG
-개인 블로그 겸 포트폴리오 페이지
 
-<img src="/static/images/hyunsoo.jpg" width="300px"/>
+개인 사이트 겸 생활 돈 정보 블로그 「어금니금니의 돈 공부」 — https://www.hyunsooshin.com
 
-## 📖 SOOLOG
-> 2022.06 - 진행중
-- 개인 프로젝트
-- Media Query를 이용한 반응형 웹 구현
+| 주소 | 내용 |
+| --- | --- |
+| `/` | 소개 + 최신 블로그 글 |
+| `/resume/` | 이력서 |
+| `/blog/` | 블로그 목록 (라벨별: `/blog/label/<slug>/`) |
+| `/blog/YYYY/MM/slug.html` | 블로그 글 (예전 Blogger 주소에 `/blog` 만 붙인 형식) |
+| `/about/` `/privacy/` `/contact/` | 소개 · 개인정보처리방침 · 문의 |
+| `/rss.xml` `/sitemap.xml` `/robots.txt` `/ads.txt` | 피드 · 사이트맵 · 검색엔진 · 애드센스 |
 
-## 🛠 Tech Stack
-<p>
-  <img src="https://img.shields.io/badge/Gatsby-663399?style=for-the-badge&logo=gatsby&logoColor=white" />
-  <img src="https://img.shields.io/badge/eslint-3A33D1?style=for-the-badge&logo=eslint&logoColor=white" />
-  <img src="https://img.shields.io/badge/prettier-1A2C34?style=for-the-badge&logo=prettier&logoColor=F7BA3E" />
-</p>
-
-## 💻 Getting Started
-
-### Install
-
-Install this project with:
+## 개발
 
 ```sh
-  yarn install
+pnpm install
+pnpm dev        # http://localhost:8080
+pnpm build      # dist/ 에 정적 사이트 생성
+pnpm check      # 타입 점검
 ```
 
-### Usage
+배포는 Vercel 이 `master` push 를 보고 자동으로 한다. 리디렉션(`blog.hyunsooshin.com/*` → `www.hyunsooshin.com/blog/*`, 루트 → www)은 `vercel.json` 에 있다.
 
-To run the project, execute the following command:
+## 블로그 글 쓰기
+
+글 하나는 마크다운 파일 하나다. **파일 위치가 곧 주소**다.
+
+```
+src/content/blog/2027/01/year-end-tax-guide.md  →  /blog/2027/01/year-end-tax-guide.html
+```
+
+- 파일 이름(slug)은 영문 소문자·숫자·`-` 만 쓴다
+- 폴더 `YYYY/MM` 은 발행 연·월
+- 한번 발행한 글은 파일을 옮기거나 이름을 바꾸지 않는다 (주소가 바뀐다)
+
+프론트매터:
+
+```yaml
+---
+title: "글 제목"
+description: "검색 결과에 나오는 설명, 150자 이내"
+pubDate: 2027-01-05T09:00:00+09:00
+updatedDate: 2027-01-10T09:00:00+09:00 # 고쳤을 때만
+labels: ["세금·연말정산"] # 대표 라벨 1개 이상 (아래 6개 중)
+tags: ["연말정산", "의료비 세액공제"] # 자유 키워드
+draft: false # true 면 빌드에서 빠진다 (개발 서버에서는 보인다)
+---
+```
+
+대표 라벨: `정부지원·복지` · `세금·연말정산` · `금융·카드·대출` · `주식·ETF` · `코인` · `부동산·청약` (`src/site.ts`)
+
+이미지는 `public/blog/images/YYYY/MM/` 에 두고 `![설명](/blog/images/2027/01/slug-1.png)` 로 쓴다.
+
+### 계산기 같은 컴포넌트 넣기
+
+확장자를 `.mdx` 로 하면 React 컴포넌트를 글 안에 넣을 수 있다. 컴포넌트는 `src/components/calculators/` 에 만들고, 브라우저에서 동작해야 하므로 `client:visible` 을 붙인다.
+
+```mdx
+import Calculator from "../../../../components/calculators/Calculator.tsx";
+
+<Calculator client:visible />
+```
+
+## Blogger 글 이전
 
 ```sh
-  yarn develop
+pnpm blogger:import                  # 공개 피드에서 가져오기 (이미 있는 파일은 건너뜀)
+pnpm blogger:import --xml backup.xml # Blogger 콘텐츠 백업 파일에서 가져오기 (임시글 포함)
+pnpm blogger:import --force          # 이미 있는 파일도 다시 쓰기
+pnpm blogger:import --dry-run        # 파일을 쓰지 않고 결과만 보기
 ```
 
-## 🚀 Results
-https://hyunsooshin.com
+## 광고
+
+애드센스 스크립트는 `src/layouts/BlogLayout.astro` 에만 있다 (홈·이력서에는 광고 없음). `public/ads.txt` 는 내용을 바꾸지 않는다.

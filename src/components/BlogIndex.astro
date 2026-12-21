@@ -1,0 +1,27 @@
+---
+import BlogLayout from "../layouts/BlogLayout.astro";
+import PostList from "./PostList.astro";
+import Pagination from "./Pagination.astro";
+import { BLOG } from "../site";
+import type { Post } from "../lib/posts";
+
+// 블로그 전체 목록 (1쪽은 /blog/, 2쪽부터 /blog/page/n/)
+export interface Props {
+    posts: Post[];
+    page: number;
+}
+
+const { posts, page } = Astro.props;
+const total = Math.max(1, Math.ceil(posts.length / BLOG.pageSize));
+const pagePosts = posts.slice((page - 1) * BLOG.pageSize, page * BLOG.pageSize);
+const href = (n: number) => (n === 1 ? "/blog/" : `/blog/page/${n}/`);
+const title = page === 1 ? BLOG.title : `전체 글 ${page}쪽`;
+---
+
+<BlogLayout title={title} description={BLOG.description}>
+    <section class="blog-list">
+        <h1 class="visually-hidden">{title}</h1>
+        <PostList posts={pagePosts} />
+        <Pagination current={page} total={total} href={href} />
+    </section>
+</BlogLayout>

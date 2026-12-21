@@ -1,0 +1,148 @@
+@use "vars" as *;
+
+// /blog 아래에서만 쓰는 스타일
+
+.blog main {
+    max-width: 820px;
+}
+
+.blog-top {
+    margin-bottom: 30px;
+
+    .blog-title {
+        display: inline-block;
+        margin-bottom: 14px;
+        color: $text;
+        font-size: 24px;
+        font-family: $font-title;
+        text-decoration: none;
+    }
+
+    .label-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: thin;
+
+        a {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border: 1px solid $border;
+            border-radius: 999px;
+            color: $secondary;
+            font-size: 14px;
+            text-decoration: none;
+
+            &.active {
+                border-color: $primary;
+                background: $primary;
+                color: $white;
+            }
+        }
+    }
+}
+
+.blog-list {
+    > h1 {
+        margin-bottom: 8px;
+        font-size: 26px;
+    }
+
+    .empty {
+        padding: 40px 0;
+        color: $secondary;
+    }
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 30px;
+
+    a,
+    span {
+        min-width: 36px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    a:hover {
+        background: $bg-soft;
+    }
+
+    span[aria-current] {
+        background: $primary;
+        color: $white;
+    }
+}
+
+.post {
+    .post-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid $border;
+
+        h1 {
+            margin: 8px 0 12px;
+            font-size: 30px;
+            line-height: 1.4;
+        }
+    }
+
+    .post-labels a {
+        margin-right: 8px;
+        color: $primary;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: $secondary;
+        font-size: 14px;
+    }
+
+    .post-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 40px;
+
+        li {
+            color: $secondary;
+            font-size: 14px;
+        }
+    }
+
+    .post-disclaimer {
+        margin-top: 24px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: #f7f7f7;
+        color: $secondary;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}
+
+.related {
+    margin-top: 50px;
+
+    h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: $tablet) {
+    .post .post-header h1 {
+        font-size: 24px;
+    }
+}

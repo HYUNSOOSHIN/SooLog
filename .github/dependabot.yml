@@ -15,7 +15,7 @@ updates:
           interval: monthly
       cooldown:
           default-days: 7
-      # Gatsby 5는 React 18 기준이라 메이저 업그레이드는 제외
+      # 메이저 업그레이드는 깨질 수 있어 자동 머지에서 제외 (직접 올린다)
       ignore:
           - dependency-name: "*"
             update-types: ["version-update:semver-major"]

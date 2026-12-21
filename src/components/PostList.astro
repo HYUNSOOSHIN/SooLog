@@ -1,0 +1,26 @@
+---
+import { formatDate, postUrl, type Post } from "../lib/posts";
+
+export interface Props {
+    posts: Post[];
+    /** 설명까지 보여줄지 (홈의 짧은 목록은 false) */
+    showDescription?: boolean;
+}
+
+const { posts, showDescription = true } = Astro.props;
+---
+
+<ul class="post-list">
+    {posts.map((post) => (
+        <li>
+            <a href={postUrl(post)}>
+                <h3>{post.data.title}</h3>
+                {showDescription && <p class="description">{post.data.description}</p>}
+                <p class="meta">
+                    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                    <span class="labels">{post.data.labels.join(" · ")}</span>
+                </p>
+            </a>
+        </li>
+    ))}
+</ul>
