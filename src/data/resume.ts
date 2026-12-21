@@ -167,24 +167,6 @@ export const sideProjects: SideProject[] = [
         ],
     },
     {
-        title: "SOOLOG",
-        links: {
-            demo: "https://hyunsooshin.com",
-            github: "https://github.com/HYUNSOOSHIN/sooLog",
-            android: "",
-            ios: "",
-        },
-        subject: "개인 사이트 겸 생활 돈 정보 블로그",
-        img: "/images/hyunsoo.jpg",
-        descriptionList: [
-            "개인 프로젝트",
-            "기간 : 2022.06 - 진행중",
-            "Gatsby.js 개인 사이트와 Blogger 블로그를 Astro 프로젝트 하나로 통합 (2026.12)",
-            "마크다운 콘텐츠 컬렉션 + Blogger 글 이전 스크립트, 기존 글 주소 301 리디렉션 유지",
-            "Tech Stack : Astro / React / Vercel",
-        ],
-    },
-    {
         title: "ZIORPARK",
         links: {
             demo: "https://zior.hyunsooshin.com",
