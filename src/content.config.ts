@@ -8,7 +8,7 @@ const blog = defineCollection({
     loader: glob({
         pattern: "**/*.{md,mdx}",
         base: "./src/content/blog",
-        // 기본 id 는 슬러그로 바꿔 버리므로, Blogger 주소를 그대로 지키려고 경로를 그대로 쓴다
+        // 기본 id 는 슬러그로 바꿔 버리므로, 기존 글 주소를 그대로 지키려고 경로를 그대로 쓴다
         generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
     }),
     schema: z.object({

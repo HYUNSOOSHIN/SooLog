@@ -2,12 +2,13 @@
 import Seo from "../components/Seo.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { BLOG } from "../site";
+import { BLOG, SITE } from "../site";
 import type { Props as SeoProps } from "../components/Seo.astro";
 import "../styles/global.scss";
 
 // 홈·이력서·소개 등 기본 레이아웃. 광고 스크립트를 넣지 않는다 (광고는 BlogLayout 에만)
 // 애드센스 계정 확인 meta 태그는 모든 페이지에 둔다 (심사는 홈 주소로 확인하는데, 홈에는 광고 스크립트가 없으므로)
+// 구글 애널리틱스는 모든 페이지에 넣되, 실제 주소(www.hyunsooshin.com)에서 열렸을 때만 불러온다 (로컬·미리보기 방문은 세지 않음)
 export type Props = SeoProps & { bodyClass?: string };
 
 const { bodyClass, ...seo } = Astro.props;
@@ -27,6 +28,22 @@ const { bodyClass, ...seo } = Astro.props;
         <link rel="sitemap" href="/sitemap.xml" />
         <Seo {...seo} />
         <slot name="head" />
+        {SITE.analyticsId && (
+            <script is:inline define:vars={{ id: SITE.analyticsId, host: new URL(SITE.url).hostname }}>
+                if (location.hostname === host) {
+                    window.dataLayer = window.dataLayer || [];
+                    window.gtag = function () {
+                        window.dataLayer.push(arguments);
+                    };
+                    window.gtag("js", new Date());
+                    window.gtag("config", id);
+                    const s = document.createElement("script");
+                    s.async = true;
+                    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+                    document.head.appendChild(s);
+                }
+            </script>
+        )}
     </head>
     <body class={bodyClass}>
         <Header />

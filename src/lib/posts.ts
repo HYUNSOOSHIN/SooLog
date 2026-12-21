@@ -3,7 +3,7 @@ import { LABELS, labelSlug } from "../site";
 
 export type Post = CollectionEntry<"blog">;
 
-// Blogger 주소 형식: YYYY/MM/slug
+// 글 주소 형식: YYYY/MM/slug
 const ID_PATTERN = /^\d{4}\/(0[1-9]|1[0-2])\/[a-z0-9][a-z0-9_-]*$/;
 
 /** 공개 글을 최신순으로. 개발 서버에서는 draft 도 보인다 */

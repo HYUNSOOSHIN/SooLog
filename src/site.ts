@@ -16,6 +16,8 @@ export const SITE = {
         google: "",
         naver: "5539af620df65fdc0798b833fa2c66a62ce6816f",
     },
+    // 구글 애널리틱스 측정 ID (속성 hyunsooshin.com > 웹 스트림 https://www.hyunsooshin.com). 비우면 넣지 않는다
+    analyticsId: "G-NDRS1RNWCR",
 } as const;
 
 export const BLOG = {

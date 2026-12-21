@@ -7,7 +7,7 @@ import AdUnit from "../../components/AdUnit.astro";
 import { formatDate, getPosts, labelUrl, postUrl, relatedPosts } from "../../lib/posts";
 import { BLOG, SITE } from "../../site";
 
-// 글 상세: /blog/2026/12/slug.html (Blogger 주소에 /blog 만 붙인 형식)
+// 글 상세: /blog/2026/12/slug.html
 export const getStaticPaths = (async () => {
     const posts = await getPosts();
     // 목록은 최신순이라 다음 칸이 이전(더 오래된) 글이다
