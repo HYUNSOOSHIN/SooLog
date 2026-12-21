@@ -2,6 +2,8 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import mdx from "@astrojs/mdx";
+import { satteri } from "@astrojs/markdown-satteri";
+import { singleTildeIsText } from "./src/lib/single-tilde.mjs";
 
 export default defineConfig({
     site: "https://www.hyunsooshin.com",
@@ -12,6 +14,10 @@ export default defineConfig({
     },
     integrations: [react(), mdx()],
     markdown: {
-        smartypants: false,
+        processor: satteri({
+            features: { smartPunctuation: false },
+            // "1~9월 … 10~12월"처럼 물결표 하나로 쓴 범위가 취소선으로 바뀌지 않게, 취소선은 ~~두 개~~ 일 때만
+            mdastPlugins: [singleTildeIsText],
+        }),
     },
 });
