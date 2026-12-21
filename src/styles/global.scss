@@ -18,6 +18,24 @@
     src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansBold.woff") format("woff");
     font-display: swap;
 }
+/* 본문(GmarketSansL)의 굵은 글씨는 가짜 굵게 대신 실제 Medium·Bold 글꼴로 */
+@font-face {
+    font-family: "GmarketSansL";
+    font-weight: 500 600;
+    src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansMedium.woff") format("woff");
+    font-display: swap;
+}
+@font-face {
+    font-family: "GmarketSansL";
+    font-weight: 700 900;
+    src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansBold.woff") format("woff");
+    font-display: swap;
+}
+
+/* 드래그 색 (기존 사이트) */
+::selection {
+    background-color: #e6e6fa;
+}
 
 /* 간단한 reset */
 *,
@@ -43,6 +61,15 @@ ul,
 ol {
     list-style: none;
 }
+/* 기존 사이트(reset-css)처럼 제목은 글꼴 자체 굵기로. 지마켓 산스는 굵기별로 글꼴이 따로라 가짜 굵게가 생기지 않게 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: normal;
+}
 img {
     max-width: 100%;
     display: block;
@@ -57,6 +84,7 @@ button {
 html {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
 }
 
 body {

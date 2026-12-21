@@ -4,6 +4,8 @@
 
 #container-resume {
     font-family: "GmarketSansL", sans-serif;
+    // 기존 사이트는 reset-css 로 줄 간격 기본값이 1 이었다
+    line-height: 1;
     word-break: keep-all;
 }
 
