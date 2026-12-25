@@ -101,6 +101,29 @@ export const workExperiences: WorkExperience[] = [
 
 export const sideProjects: SideProject[] = [
     {
+        title: "몽슐랭",
+        links: {
+            demo: "https://mon.hyunsooshin.com",
+            github: "",
+            android: "",
+            ios: "",
+        },
+        subject: "먹어 본 식당을 비교해 내 이름으로 만드는 맛집 순위 가이드",
+        img: "/images/monshulang.png",
+        descriptionList: [
+            "개인 프로젝트",
+            "기간 : 2026.12 - 진행중",
+            "Claude Code를 활용한 개발",
+            "pnpm + Turborepo 모노레포로 사용자웹 / 관리자웹 / 앱을 분리하고 공통 패키지 공유",
+            "이진 탐색 방식의 식당 비교로 순위를 정하고 점수와 1~3스타를 자동 계산",
+            "Google Maps / Places API를 이용한 식당 검색 및 지도 표시",
+            "가입 없이 볼 수 있는 가이드 공유 링크와 공유 이미지 카드 개발",
+            "WebView 기반 앱에 네이티브 지도를 결합하고 웹 / 앱 간 데이터 통신 작업",
+            "PWA 적용 및 웹 / 앱 푸시 알림",
+            "Tech Stack : Next.js / React Native (Expo) / Supabase / Drizzle ORM / Better Auth / MUI / Vercel",
+        ],
+    },
+    {
         title: "꽉채워달려",
         links: {
             demo: "https://fullstride.hyunsooshin.com",
