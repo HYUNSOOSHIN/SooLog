@@ -2,7 +2,7 @@
 import BlogLayout from "../layouts/BlogLayout.astro";
 import PostList from "./PostList.astro";
 import Pagination from "./Pagination.astro";
-import { BLOG } from "../site";
+import { BLOG, SITE } from "../site";
 import type { Post } from "../lib/posts";
 
 // 블로그 전체 목록 (1쪽은 /blog/, 2쪽부터 /blog/page/n/)
@@ -16,11 +16,22 @@ const total = Math.max(1, Math.ceil(posts.length / BLOG.pageSize));
 const pagePosts = posts.slice((page - 1) * BLOG.pageSize, page * BLOG.pageSize);
 const href = (n: number) => (n === 1 ? "/blog/" : `/blog/page/${n}/`);
 const title = page === 1 ? BLOG.title : `전체 글 ${page}쪽`;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: BLOG.title,
+    description: BLOG.description,
+    url: new URL("/blog/", SITE.url).href,
+    inLanguage: "ko-KR",
+    author: { "@type": "Person", name: BLOG.author, url: new URL("/about/", SITE.url).href },
+};
 ---
 
-<BlogLayout title={title} description={page === 1 ? BLOG.description : `${BLOG.title} 전체 글 목록 ${page}쪽. ${BLOG.description}`}>
+<BlogLayout title={title} description={page === 1 ? BLOG.description : `${BLOG.title} 전체 글 목록 ${page}쪽. ${BLOG.description}`} jsonLd={page === 1 ? jsonLd : undefined}>
     <section class="blog-list">
         <h1 class="visually-hidden">{title}</h1>
+        <h2 class="visually-hidden">글 목록</h2>
         <PostList posts={pagePosts} inFeedAd />
         <Pagination current={page} total={total} href={href} />
     </section>

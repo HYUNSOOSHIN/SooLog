@@ -23,7 +23,8 @@ const { title, description, siteName = SITE.title, type = "website", image = SIT
 // 대표 주소(www)로 canonical 을 고정한다. ?m=1 같은 쿼리는 붙이지 않는다
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const imageUrl = new URL(image, SITE.url).href;
-const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+// 글 제목은 길어서 블로그 이름을 붙이면 검색 결과에서 잘린다. 사이트 이름은 og:site_name 으로 따로 알린다
+const fullTitle = title === siteName || type === "article" ? title : `${title} | ${siteName}`;
 ---
 
 <title>{fullTitle}</title>

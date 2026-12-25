@@ -1,34 +1,35 @@
 @use "vars" as *;
 
+// 자주 쓰는 한글 2,350자와 영문·기호만 남긴 woff2 (1.2MB → 0.4MB). 빠진 글자는 시스템 글꼴로 보인다
 @font-face {
     font-family: "GmarketSansL";
     font-weight: 300;
-    src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansLight.woff") format("woff");
+    src: url("../fonts/GmarketSansLight.woff2") format("woff2");
     font-display: swap;
 }
 @font-face {
     font-family: "GmarketSansM";
     font-weight: 500;
-    src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansMedium.woff") format("woff");
+    src: url("../fonts/GmarketSansMedium.woff2") format("woff2");
     font-display: swap;
 }
 @font-face {
     font-family: "GmarketSansB";
     font-weight: 700;
-    src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansBold.woff") format("woff");
+    src: url("../fonts/GmarketSansBold.woff2") format("woff2");
     font-display: swap;
 }
 /* 본문(GmarketSansL)의 굵은 글씨는 가짜 굵게 대신 실제 Medium·Bold 글꼴로 */
 @font-face {
     font-family: "GmarketSansL";
     font-weight: 500 600;
-    src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansMedium.woff") format("woff");
+    src: url("../fonts/GmarketSansMedium.woff2") format("woff2");
     font-display: swap;
 }
 @font-face {
     font-family: "GmarketSansL";
     font-weight: 700 900;
-    src: url("https://cdn.jsdelivr.net/gh/fontbee/font@main/Gmarket/GmarketSansBold.woff") format("woff");
+    src: url("../fonts/GmarketSansBold.woff2") format("woff2");
     font-display: swap;
 }
 

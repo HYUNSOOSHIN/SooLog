@@ -2,23 +2,33 @@
 import type { GetStaticPaths } from "astro";
 import BlogLayout from "../../../../layouts/BlogLayout.astro";
 import PostList from "../../../../components/PostList.astro";
-import { getPosts, postsByLabel } from "../../../../lib/posts";
-import { BLOG } from "../../../../site";
+import { getPosts, labelUrl, postsByLabel } from "../../../../lib/posts";
+import { BLOG, SITE } from "../../../../site";
 
 export const getStaticPaths = (async () => {
     const posts = await getPosts();
     return postsByLabel(posts).map((label) => ({
         params: { label: label.slug },
-        props: { name: label.name, posts: label.posts },
+        props: { name: label.name, description: label.description, posts: label.posts },
     }));
 }) satisfies GetStaticPaths;
 
-const { name, posts } = Astro.props;
+const { name, description, posts } = Astro.props;
+
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        { "@type": "ListItem", position: 1, name: BLOG.title, item: new URL("/blog/", SITE.url).href },
+        { "@type": "ListItem", position: 2, name, item: new URL(labelUrl(name), SITE.url).href },
+    ],
+};
 ---
 
-<BlogLayout title={`${name} 글 모음`} description={`${BLOG.title}의 ${name} 글 ${posts.length}개`} activeLabel={name} noindex={posts.length === 0}>
+<BlogLayout title={`${name} 글 모음`} description={description} jsonLd={jsonLd} activeLabel={name} noindex={posts.length === 0}>
     <section class="blog-list">
         <h1>{name}</h1>
+        <h2 class="visually-hidden">글 목록</h2>
         {posts.length > 0 ? <PostList posts={posts} inFeedAd /> : <p class="empty">아직 이 라벨의 글이 없습니다.</p>}
     </section>
 </BlogLayout>

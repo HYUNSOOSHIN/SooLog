@@ -41,14 +41,14 @@ export const BLOG = {
     pageSize: 20,
 } as const;
 
-// 대표 라벨 6개. 글 프론트매터 labels 에는 name 을 쓰고, 주소에는 slug 를 쓴다
+// 대표 라벨 6개. 글 프론트매터 labels 에는 name 을 쓰고, 주소에는 slug 를 쓴다. description 은 라벨 목록의 검색 설명
 export const LABELS = [
-    { name: "정부지원·복지", slug: "welfare" },
-    { name: "세금·연말정산", slug: "tax" },
-    { name: "금융·카드·대출", slug: "finance" },
-    { name: "주식·ETF", slug: "stock" },
-    { name: "코인", slug: "crypto" },
-    { name: "부동산·청약", slug: "real-estate" },
+    { name: "정부지원·복지", slug: "welfare", description: "정부 지원금·바우처·연금·실업급여를 누가, 얼마나, 언제까지 신청하는지 공식 자료로 확인해 정리한 글 모음입니다." },
+    { name: "세금·연말정산", slug: "tax", description: "연말정산 공제와 부가세·종합소득세를 연봉·매출별 계산 예시로 풀어, 더 낸 세금을 줄이는 방법을 정리한 글 모음입니다." },
+    { name: "금융·카드·대출", slug: "finance", description: "적금·예탁금·대출·통장 제도가 바뀔 때 내 돈이 얼마나 달라지는지 조건과 금액으로 정리한 글 모음입니다." },
+    { name: "주식·ETF", slug: "stock", description: "배당락일과 해외주식 양도세처럼 주식 투자에 필요한 일정과 세금을 계산 예시와 함께 정리한 글 모음입니다." },
+    { name: "코인", slug: "crypto", description: "코인 과세 시기와 수익별 세금 계산처럼 가상자산 투자자가 알아 둘 제도를 정리한 글 모음입니다." },
+    { name: "부동산·청약", slug: "real-estate", description: "토지거래허가구역처럼 집을 사고팔 때 알아야 할 규제와 순서, 대출 한도를 정리한 글 모음입니다." },
 ] as const;
 
 export type LabelName = (typeof LABELS)[number]["name"];

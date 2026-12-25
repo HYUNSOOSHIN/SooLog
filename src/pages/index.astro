@@ -21,7 +21,7 @@ const jsonLd = {
 <BaseLayout title={SITE.title} description={`${SITE.description} 개발자 신현수의 이력서와 생활 돈 정보 블로그 「${BLOG.title}」`} jsonLd={jsonLd} bodyClass="home">
     <section class="home-intro" slot="hero">
         <a class="profile" href="/resume/" aria-label="이력서 보기">
-            <img src="/images/hyunsoo.jpg" alt="신현수 프로필 사진" width="150" height="150" />
+            <img src="/images/hyunsoo-400.jpg" alt="신현수 프로필 사진" width="150" height="150" fetchpriority="high" />
         </a>
         <h1>{SITE.title}</h1>
         <p>{SITE.description}</p>
