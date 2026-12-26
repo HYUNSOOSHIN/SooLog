@@ -24,7 +24,7 @@ pnpm check      # 타입 점검
 - 공유 미리보기 이미지(1200×630)는 `src/pages/og` 가 빌드 때 글마다 만든다 (`/og/blog/YYYY/MM/slug.png`)
 - 네이버 서치어드바이저 등 소유 확인 태그 값은 `src/site.ts` 의 `SITE.verification` 에 넣는다
 
-배포는 Vercel 이 `master` push 를 보고 자동으로 한다. 리디렉션(루트 → www, 옛 글 주소 → 새 글 주소)은 `vercel.json` 에 있다.
+배포는 Vercel 이 `master` push 를 보고 자동으로 한다. 리디렉션(루트 → www, `blog.hyunsooshin.com/*` → `www.hyunsooshin.com/blog/*`, 옛 글 주소 → 새 글 주소)은 `vercel.json` 에 있다.
 
 ## 블로그 글 쓰기
 

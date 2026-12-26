@@ -23,6 +23,138 @@
             "permanent": true
         },
         {
+            "source": "/p/about.html",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/about/",
+            "permanent": true
+        },
+        {
+            "source": "/p/privacy-policy.html",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/privacy/",
+            "permanent": true
+        },
+        {
+            "source": "/p/contact.html",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/contact/",
+            "permanent": true
+        },
+        {
+            "source": "/feeds/:path*",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/rss.xml",
+            "permanent": true
+        },
+        {
+            "source": "/feeds/:path*/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/rss.xml",
+            "permanent": true
+        },
+        {
+            "source": "/search",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/blog/search/",
+            "permanent": true
+        },
+        {
+            "source": "/search/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/blog/search/",
+            "permanent": true
+        },
+        {
+            "source": "/search/:path*",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/blog/",
+            "permanent": true
+        },
+        {
+            "source": "/search/:path*/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/blog/",
+            "permanent": true
+        },
+        {
+            "source": "/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/blog/",
+            "permanent": true
+        },
+        {
+            "source": "/:path*/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/blog/:path*/",
+            "permanent": true
+        },
+        {
+            "source": "/:path*",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "blog\\.hyunsooshin\\.com"
+                }
+            ],
+            "destination": "https://www.hyunsooshin.com/blog/:path*",
+            "permanent": true
+        },
+        {
             "source": "/blog/2026/11/blog-post_792.html",
             "destination": "/blog/2026/11/dual-income-year-end-tax-december.html",
             "permanent": true
@@ -40,6 +172,26 @@
         {
             "source": "/blog/2026/11/blog-post_137.html",
             "destination": "/blog/2026/11/yellow-umbrella-deduction-december-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/blog-post_27.html",
+            "destination": "/blog/2026/11/donation-tax-credit-year-end-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/blog-post_28.html",
+            "destination": "/blog/2026/11/gym-pool-deduction-30-percent-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/blog-post_29.html",
+            "destination": "/blog/2026/11/insurance-premium-tax-credit-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/blog-post_30.html",
+            "destination": "/blog/2026/11/overseas-stock-capital-gains-december-2026.html",
             "permanent": true
         }
     ]
