@@ -1,13 +1,13 @@
 ---
 import type { GetStaticPaths } from "astro";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostList from "../../components/PostList.astro";
-import { TOOLS, toolUrl } from "../../data/tools";
-import { CALCULATORS, formatWon, type Values } from "../../lib/calc";
-import { getPosts } from "../../lib/posts";
-import { SITE } from "../../site";
-import "../../styles/blog.scss";
-import "../../styles/tools.scss";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostList from "../../../components/PostList.astro";
+import { TOOLS, toolUrl } from "../../../data/tools";
+import { CALCULATORS, formatWon, type Values } from "../../../lib/calc";
+import { getPosts } from "../../../lib/posts";
+import { SITE } from "../../../site";
+import "../../../styles/blog.scss";
+import "../../../styles/tools.scss";
 
 export const getStaticPaths = (() => TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }))) satisfies GetStaticPaths;
 
@@ -159,7 +159,7 @@ const jsonLd = [
 </BaseLayout>
 
 <script>
-    import { CALCULATORS, formatWon, type CalculatorId, type Values } from "../../lib/calc";
+    import { CALCULATORS, formatWon, type CalculatorId, type Values } from "../../../lib/calc";
 
     const form = document.querySelector<HTMLFormElement>("form[data-calculator]");
     if (form) {
