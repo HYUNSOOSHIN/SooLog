@@ -1,0 +1,188 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostList from "../../components/PostList.astro";
+import { TOOLS, toolUrl } from "../../data/tools";
+import { CALCULATORS, formatWon, type Values } from "../../lib/calc";
+import { getPosts } from "../../lib/posts";
+import { SITE } from "../../site";
+import "../../styles/blog.scss";
+import "../../styles/tools.scss";
+
+export const getStaticPaths = (() => TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }))) satisfies GetStaticPaths;
+
+const { tool } = Astro.props;
+const calculate = CALCULATORS[tool.id];
+// 스크립트가 없어도 기본값의 답이 보이게 빌드 때 한 번 계산해 둔다
+const initial: Values = Object.fromEntries(tool.fields.map((f) => [f.key, f.type === "money" ? f.value * 10_000 : f.value]));
+const result = calculate(initial);
+
+const all = await getPosts();
+const posts = tool.posts.map((id) => {
+    const post = all.find((p) => p.id === id);
+    if (!post) throw new Error(`계산기에 연결한 글이 없습니다: ${id}`);
+    return post;
+});
+
+const jsonLd = [
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: tool.title,
+        description: tool.description,
+        url: new URL(toolUrl(tool), SITE.url).href,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Any",
+        inLanguage: "ko-KR",
+        isAccessibleForFree: true,
+        author: { "@type": "Person", name: SITE.author, url: SITE.url },
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "생활 돈 계산기", item: new URL("/tools/", SITE.url).href },
+            { "@type": "ListItem", position: 2, name: tool.title, item: new URL(toolUrl(tool), SITE.url).href },
+        ],
+    },
+];
+---
+
+<BaseLayout title={tool.title} description={tool.description} jsonLd={jsonLd}>
+    <article class="tools-page">
+        <p class="crumb"><a href="/tools/">생활 돈 계산기</a></p>
+        <h1>{tool.title}</h1>
+        <p class="lead">{tool.description}</p>
+
+        <form class="calc" data-calculator={tool.id}>
+            <div class="calc-fields">
+                {tool.fields.map((f) => (
+                    <div class="field">
+                        <label for={`f-${f.key}`}>{f.label}</label>
+                        {f.type === "select" ? (
+                            <select id={`f-${f.key}`} name={f.key} aria-describedby={f.hint && `h-${f.key}`}>
+                                {f.options?.map((o) => (
+                                    <option value={o.value} selected={o.value === f.value}>
+                                        {o.label}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : (
+                            <div class="with-unit">
+                                <input
+                                    id={`f-${f.key}`}
+                                    name={f.key}
+                                    type="number"
+                                    inputmode="decimal"
+                                    min="0"
+                                    max={f.max}
+                                    step="any"
+                                    value={f.value}
+                                    data-scale={f.type === "money" ? 10_000 : 1}
+                                    aria-describedby={f.hint && `h-${f.key}`}
+                                />
+                                <span>{f.type === "money" ? "만 원" : "개월"}</span>
+                            </div>
+                        )}
+                        {f.hint && (
+                            <small id={`h-${f.key}`}>{f.hint}</small>
+                        )}
+                    </div>
+                ))}
+            </div>
+            <div class="calc-result" aria-live="polite">
+                <p class="result-label" data-out="label">{result.label}</p>
+                <p class="result-value" data-out="value">{formatWon(result.value)}</p>
+                <dl>
+                    {result.rows.map((row) => (
+                        <div>
+                            <dt>{row.label}</dt>
+                            <dd data-row>{formatWon(row.value)}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <p class="result-note" data-out="note">{result.note}</p>
+            </div>
+        </form>
+
+        <div class="prose">
+            <h2>이렇게 계산해요</h2>
+            <ol>
+                {tool.method.map((m) => (
+                    <li>{m}</li>
+                ))}
+            </ol>
+
+            <h2>{tool.examples.caption}</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>{tool.examples.label}</th>
+                        <th>{result.label}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {tool.examples.cases.map((c) => (
+                        <tr>
+                            <td>{c.label}</td>
+                            <td>{formatWon(calculate(c.values).value)}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+
+            <h2>결과를 볼 때 주의할 점</h2>
+            <ul>
+                {tool.cautions.map((c) => (
+                    <li>{c}</li>
+                ))}
+            </ul>
+
+            <h2>계산 근거</h2>
+            <ul>
+                {tool.sources.map((s) => (
+                    <li>
+                        <a href={s.url} target="_blank" rel="noreferrer">
+                            {s.name}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <p>2027년 1월 2일에 확인한 법령과 요율을 넣었습니다. 참고용 계산이라 실제 세액은 다른 공제와 소득에 따라 달라질 수 있어요. 틀린 곳이 보이면 <a href="/contact/">문의</a>로 알려주세요.</p>
+        </div>
+
+        <aside class="related">
+            <h2>함께 읽으면 좋은 글</h2>
+            <PostList posts={posts} showDescription={false} />
+        </aside>
+    </article>
+</BaseLayout>
+
+<script>
+    import { CALCULATORS, formatWon, type CalculatorId, type Values } from "../../lib/calc";
+
+    const form = document.querySelector<HTMLFormElement>("form[data-calculator]");
+    if (form) {
+        const calculate = CALCULATORS[form.dataset.calculator as CalculatorId];
+        const out = (name: string) => form.querySelector<HTMLElement>(`[data-out="${name}"]`);
+        const cells = [...form.querySelectorAll<HTMLElement>("[data-row]")];
+        const update = () => {
+            const values: Values = {};
+            for (const el of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select")) {
+                const max = el instanceof HTMLInputElement && el.max ? Number(el.max) : Infinity;
+                // 빈 칸·음수는 0, 너무 큰 값은 최댓값으로 본다
+                const n = Math.min(Math.max(Number(el.value) || 0, 0), max);
+                values[el.name] = n * Number(el.dataset.scale ?? 1);
+            }
+            const result = calculate(values);
+            out("label")!.textContent = result.label;
+            out("value")!.textContent = formatWon(result.value);
+            out("note")!.textContent = result.note ?? "";
+            result.rows.forEach((row, i) => (cells[i].textContent = formatWon(row.value)));
+        };
+        form.addEventListener("input", update);
+        form.addEventListener("submit", (e) => e.preventDefault());
+        // 뒤로 가기로 돌아와 입력값이 남아 있을 때도 맞춘다
+        window.addEventListener("pageshow", update);
+    }
+</script>

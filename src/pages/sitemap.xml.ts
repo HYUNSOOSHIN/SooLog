@@ -1,4 +1,5 @@
 import { getPosts, postsByLabel, postUrl } from "../lib/posts";
+import { TOOLS, toolUrl } from "../data/tools";
 import { BLOG, SITE } from "../site";
 
 // Search Console 에 제출할 /sitemap.xml. 글은 수정일(없으면 작성일)을 lastmod 로 넣는다
@@ -8,6 +9,8 @@ export async function GET() {
 
     const pages: { path: string; lastmod?: Date }[] = [
         { path: "/", lastmod: latest },
+        { path: "/tools/" },
+        ...TOOLS.map((t) => ({ path: toolUrl(t) })),
         { path: "/resume/" },
         { path: "/about/" },
         { path: "/privacy/" },
@@ -15,7 +18,7 @@ export async function GET() {
         { path: "/blog/", lastmod: latest },
         ...Array.from({ length: Math.max(0, Math.ceil(posts.length / BLOG.pageSize) - 1) }, (_, i) => ({ path: `/blog/page/${i + 2}/` })),
         ...postsByLabel(posts)
-            .filter((l) => l.posts.length > 0)
+            .filter((l) => l.posts.length >= BLOG.minLabelPosts)
             .map((l) => ({ path: `/blog/label/${l.slug}/`, lastmod: l.posts[0].data.updatedDate ?? l.posts[0].data.pubDate })),
         ...posts.map((p) => ({ path: postUrl(p), lastmod: p.data.updatedDate ?? p.data.pubDate })),
     ];

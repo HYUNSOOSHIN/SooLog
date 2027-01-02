@@ -284,6 +284,47 @@
         background: #f2f2f2;
     }
 
+    .post-closed,
+    .post-tool {
+        margin-bottom: 24px;
+        padding: 14px 16px;
+        border-radius: 8px;
+        background: $bg-soft;
+        font-size: 15px;
+
+        a {
+            color: $primary;
+        }
+    }
+
+    .post-closed {
+        background: #fff6e5;
+    }
+
+    .post-sources {
+        margin-top: 40px;
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-family: $font-title;
+        }
+
+        li {
+            margin-bottom: 6px;
+            padding-left: 14px;
+            text-indent: -14px;
+
+            &::before {
+                content: "· ";
+            }
+        }
+
+        a {
+            color: $primary;
+        }
+    }
+
     .post-disclaimer {
         margin-top: 24px;
         padding: 14px 16px;
@@ -476,6 +517,17 @@
 }
 
 // 목차로 위쪽 소제목에 가면 화면이 올라가며 헤더가 다시 나타난다. 헤더(70px)에 가리지 않게 그만큼 더 띄운다
+.closed-badge {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: #fff0d1;
+    color: #7a4b00;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
 .prose :is(h2, h3) {
     scroll-margin-top: 70px;
 }

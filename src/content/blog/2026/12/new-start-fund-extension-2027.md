@@ -53,7 +53,7 @@ tags: ["새출발기금", "소상공인 채무조정", "원금감면", "캠코"]
 | 3개월 이상 연체, 담보 채무 | 신용회복위원회 중개형 | 없음, 이자·상환 기간 조정 |
 | 연체 3개월 미만, 폐업, 6개월 이상 휴업 | 신용회복위원회 중개형 | 없음, 연체 기간별로 금리 차등 조정 |
 
-개인적으로는 연체가 없더라도 폐업 후 대출이 남아 있다면 먼저 대상 조회를 해 보는 게 낫다고 봐요. 폐업만으로 부실우려차주에 들어갈 수 있고, 연체가 쌓이기 전에 금리를 낮춰야 갚을 돈이 덜 불어나기 때문입니다. 폐업으로 소득이 줄었다면 [폐업 후 건보료를 낮추는 조정신청 기한](https://www.hyunsooshin.com/blog/2026/12/health-insurance-income-adjustment-january-10-2027.html)도 같이 확인해 두세요.
+개인적으로는 연체가 없더라도 폐업 후 대출이 남아 있다면 먼저 대상 조회를 해 보는 게 낫다고 봐요. 폐업만으로 부실우려차주에 들어갈 수 있고, 연체가 쌓이기 전에 금리를 낮춰야 갚을 돈이 덜 불어나기 때문입니다. 폐업으로 소득이 줄었다면 [폐업 후 건보료를 낮추는 조정신청 기한](/blog/2026/12/health-insurance-income-adjustment-january-10-2027.html)도 같이 확인해 두세요.
 
 ## 새출발기금 대상에서 빠지는 경우는?
 
@@ -86,10 +86,10 @@ tags: ["새출발기금", "소상공인 채무조정", "원금감면", "캠코"]
 2. 최근 6개월 사이 새로 받은 대출이 전체의 30%를 넘는지 계산해 보기
 3. 영업 기간이 6개월이 안 된다면 1660-1378에 올해 접수가 나은지 묻기
 
-사업자라면 1월에는 부가세 신고도 겹치니 [1월 25일 부가세 확정신고 때 낼 세액 계산](https://www.hyunsooshin.com/blog/2026/12/general-taxpayer-vat-final-return-january-2027.html)도 미리 봐 두세요.
+사업자라면 1월에는 부가세 신고도 겹치니 [1월 25일 부가세 확정신고 때 낼 세액 계산](/blog/2026/12/general-taxpayer-vat-final-return-january-2027.html)도 미리 봐 두세요.
 
 ### 함께 보면 좋은 글
 
-- [건보료 조정신청 1월 10일까지면 12월분부터: 퇴직·폐업·해촉 월 감액 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/health-insurance-income-adjustment-january-10-2027.html)
-- [부가세 확정신고 1월 25일, 10월 예정고지 빼면 얼마? 상황별 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/general-taxpayer-vat-final-return-january-2027.html)
-- [간이과세자 부가세 1월 25일 신고, 매출 4,800만 원 넘으면 얼마? 업종별 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/simplified-taxpayer-vat-january-2027-calculation.html)
+- [건보료 조정신청 1월 10일까지면 12월분부터: 퇴직·폐업·해촉 월 감액 계산표와 착각 3가지](/blog/2026/12/health-insurance-income-adjustment-january-10-2027.html)
+- [부가세 확정신고 1월 25일, 10월 예정고지 빼면 얼마? 상황별 계산표와 착각 3가지](/blog/2026/12/general-taxpayer-vat-final-return-january-2027.html)
+- [간이과세자 부가세 1월 25일 신고, 매출 4,800만 원 넘으면 얼마? 업종별 계산표와 착각 3가지](/blog/2026/12/simplified-taxpayer-vat-january-2027-calculation.html)

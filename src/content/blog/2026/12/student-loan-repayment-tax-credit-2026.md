@@ -66,5 +66,5 @@ tags: ["교육비 세액공제", "사회초년생", "연말정산", "학자금�
 ### 함께 보면 좋은 글
 
 - [중소기업 취업자 소득세 감면 90%, 내 5년은 언제 끝나나 (입사일별 종료일 계산표)](/blog/2026/12/sme-youth-income-tax-reduction-end-date-2026.html)
-- [신용카드 소득공제 한도, 올해 얼마 쓰면 다 차나 (총급여·자녀 수별 금액표)](/blog/2026/11/credit-card-deduction-limit-2026.html)
+- [신용카드 소득공제 한도 2026: 자녀 수별 300만~400만 원, 얼마를 써야 다 찰까](/blog/2026/12/credit-card-deduction-child-limit-2026.html)
 - [연말정산 일괄제공 동의 1월 19일까지, 가족별 동의 체크표와 실수 3가지](/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)

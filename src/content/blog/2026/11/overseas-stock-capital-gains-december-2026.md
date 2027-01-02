@@ -83,4 +83,4 @@ RIA(국내시장 복귀계좌)는 2025년 12월 23일 기준으로 보유하던 
 
 - [해외주식 양도세 0원이어도 부양가족 공제 탈락, 100만 원 기준 (이익별 계산표)](/blog/2026/11/overseas-stock-dependent-deduction-2026.html)
 - [ISA 만기 연금 전환, 12월에 옮기면 추가 세액공제 최대 49만 5천 원 (계산표)](/blog/2026/11/isa-maturity-pension-transfer-december.html)
-- [연금저축·IRP 세액공제, 12월에 넣으면 얼마 돌려받나 (연봉별 표)](/blog/2026/11/pension-irp-tax-credit-december.html)
+- [연금저축·IRP 세액공제: 납입액별 환급액과 한도 나누는 순서](/blog/2026/12/pension-savings-irp-tax-credit-year-end.html)

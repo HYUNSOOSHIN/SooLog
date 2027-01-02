@@ -66,4 +66,4 @@ tags: ["경차 유류세 환급", "경차사랑카드", "유류세", "자동차 
 
 - [자동차세 1월 연납 4.57% 할인, 배기량별 절감액 계산표와 12월 31일 2기분 체크](/blog/2026/12/car-tax-january-prepay-2027.html)
 - [혼인세액공제 12월 31일 마감, 부부 최대 100만 원 받는 조건과 계산표](/blog/2026/11/marriage-tax-credit-deadline-2026.html)
-- [신용카드 소득공제 한도, 올해 얼마 쓰면 다 차나 (총급여·자녀 수별 금액표)](/blog/2026/11/credit-card-deduction-limit-2026.html)
+- [신용카드 소득공제 한도 2026: 자녀 수별 300만~400만 원, 얼마를 써야 다 찰까](/blog/2026/12/credit-card-deduction-child-limit-2026.html)

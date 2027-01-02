@@ -15,6 +15,7 @@
         "build": "astro build && pagefind --site dist",
         "preview": "astro preview --port 8080",
         "check": "astro check",
+        "test": "node --experimental-strip-types --test test/*.test.ts",
         "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,mjs,astro,scss}\""
     },
     "repository": {

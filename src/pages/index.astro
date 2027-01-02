@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ToolList from "../components/ToolList.astro";
 import PostCard from "../components/PostCard.astro";
 import { getPosts, labelUrl, postsByLabel } from "../lib/posts";
 import { BLOG, SITE } from "../site";
+import "../styles/tools.scss";
 
 const posts = await getPosts();
 const latest = posts.slice(0, 6);
@@ -55,6 +57,11 @@ const jsonLd = {
                     <PostCard post={post} />
                 ))}
             </ul>
+
+            <section class="home-tools" aria-labelledby="home-tools-title">
+                <h3 id="home-tools-title">생활 돈 계산기</h3>
+                <ToolList />
+            </section>
 
             <nav class="home-labels" aria-label="주제별 글">
                 <h3>주제별로 보기</h3>

@@ -1,10 +1,11 @@
 ---
 import { SITE } from "../site";
 
-// 메뉴가 두 개뿐이라 모바일에서도 햄버거 없이 그대로 보여준다
+// 메뉴가 몇 개뿐이라 모바일에서도 햄버거 없이 그대로 보여준다
 // 화면 위에 붙어 있다가, 아래로 읽어 내려가면 숨고 위로 올리면 다시 나타난다
 const path = Astro.url.pathname;
 const inBlog = path.startsWith("/blog");
+const inTools = path.startsWith("/tools");
 ---
 
 <header class="site-header">
@@ -14,6 +15,7 @@ const inBlog = path.startsWith("/blog");
 
     <nav aria-label="주 메뉴">
         <a href="/blog/" class:list={{ active: inBlog }}>Blog</a>
+        <a href="/tools/" class:list={{ active: inTools }}>계산기</a>
         <a href={SITE.github} target="_blank" rel="noreferrer">Github</a>
     </nav>
 </header>

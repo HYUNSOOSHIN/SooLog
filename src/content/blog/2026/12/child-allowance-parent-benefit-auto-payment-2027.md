@@ -66,7 +66,7 @@ tags: ["아동수당", "부모급여", "첫만남이용권", "출생신고"]
 - 지자체 출산지원금, 산후조리 지원: 지역마다 기준이 달라 해당 지자체에 확인
 - 출산 가구 전기요금 감면, 다자녀 가구 가스·지역난방 감면 같은 공공요금 감면
 
-2027년 7월로 예정된 부모급여 개편은 이번 신청 절차 변경과 별개입니다. 1월생과 12월생이 개편 뒤 받는 금액이 어떻게 갈리는지는 [아이맞이지원금 12월생·1월생 13년 총액 비교](https://www.hyunsooshin.com/blog/2026/12/baby-welcome-grant-child-basic-allowance-january-2027.html)에 따로 정리해 두었습니다.
+2027년 7월로 예정된 부모급여 개편은 이번 신청 절차 변경과 별개입니다. 1월생과 12월생이 개편 뒤 받는 금액이 어떻게 갈리는지는 [아이맞이지원금 12월생·1월생 13년 총액 비교](/blog/2026/12/baby-welcome-grant-child-basic-allowance-january-2027.html)에 따로 정리해 두었습니다.
 
 ## 출생신고 하는 날 한 번에 끝내려면?
 
@@ -79,6 +79,6 @@ tags: ["아동수당", "부모급여", "첫만남이용권", "출생신고"]
 
 ### 함께 보면 좋은 글
 
-- [아이맞이지원금 2027년 1월 1일생부터: 12월생과 13년 총액 비교표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/baby-welcome-grant-child-basic-allowance-january-2027.html)
-- [2027 아동수당 10세 미만, 출생연도별 남은 기간 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/child-allowance-2027-age-10-birth-year-table.html)
-- [출산 연말정산 2026, 첫째 30만 원·조리원 200만 원 세율별 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/childbirth-year-end-tax-2026-postpartum-care.html)
+- [아이맞이지원금 2027년 1월 1일생부터: 12월생과 13년 총액 비교표와 착각 3가지](/blog/2026/12/baby-welcome-grant-child-basic-allowance-january-2027.html)
+- [2027 아동수당 10세 미만, 출생연도별 남은 기간 계산표와 착각 3가지](/blog/2026/12/child-allowance-2027-age-10-birth-year-table.html)
+- [출산 연말정산 2026, 첫째 30만 원·조리원 200만 원 세율별 계산표와 착각 3가지](/blog/2026/12/childbirth-year-end-tax-2026-postpartum-care.html)

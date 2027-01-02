@@ -199,7 +199,7 @@
         },
         {
             "source": "/blog/2026/11/blog-post_24.html",
-            "destination": "/blog/2026/11/medical-expense-tax-credit-december-check.html",
+            "destination": "/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html",
             "permanent": true
         },
         {
@@ -225,6 +225,51 @@
         {
             "source": "/blog/2026/11/blog-post_30.html",
             "destination": "/blog/2026/11/overseas-stock-capital-gains-december-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/12/energy-voucher-deadline-december-2026.html",
+            "destination": "/blog/2026/12/energy-voucher-application-deadline.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/12/culture-nuri-card-balance-december-2026.html",
+            "destination": "/blog/2026/12/munhwanuri-card-auto-recharge-2027.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/hometown-donation-200k-tax-credit-2026.html",
+            "destination": "/blog/2026/12/hometown-love-donation-tax-credit-deadline.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/pension-irp-tax-credit-december.html",
+            "destination": "/blog/2026/12/pension-savings-irp-tax-credit-year-end.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/monthly-rent-tax-credit-december-check.html",
+            "destination": "/blog/2026/12/monthly-rent-tax-credit-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/12/rent-tax-credit-limit-14-million-2027.html",
+            "destination": "/blog/2026/12/monthly-rent-tax-credit-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/credit-card-deduction-limit-2026.html",
+            "destination": "/blog/2026/12/credit-card-deduction-child-limit-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/11/medical-expense-tax-credit-december-check.html",
+            "destination": "/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html",
+            "permanent": true
+        },
+        {
+            "source": "/blog/2026/12/2027-national-pension-rate-payroll-deduction.html",
+            "destination": "/blog/2026/12/2027-social-insurance-rates-paycheck.html",
             "permanent": true
         }
     ]

@@ -39,6 +39,8 @@ export const BLOG = {
         listInFeed: "",
     },
     pageSize: 20,
+    // 글이 이보다 적은 라벨 화면은 검색에 넣지 않는다 (내용이 거의 없는 목록)
+    minLabelPosts: 3,
 } as const;
 
 // 대표 라벨 6개. 글 프론트매터 labels 에는 name 을 쓰고, 주소에는 slug 를 쓴다. description 은 라벨 목록의 검색 설명

@@ -646,6 +646,18 @@ main {
         padding: 18px;
     }
 
+    .site-header {
+        padding: 0 15px;
+
+        nav {
+            white-space: nowrap;
+        }
+
+        nav a {
+            margin: 0 0 0 12px;
+        }
+    }
+
     main {
         margin: 30px auto;
         padding: 0 15px;

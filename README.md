@@ -8,6 +8,7 @@
 | `/resume/` | 이력서 |
 | `/blog/` | 블로그 목록 (라벨별: `/blog/label/<slug>/`) |
 | `/blog/YYYY/MM/slug.html` | 블로그 글 |
+| `/tools/` | 생활 돈 계산기 |
 | `/about/` `/privacy/` `/contact/` | 소개 · 개인정보처리방침 · 문의 |
 | `/rss.xml` `/sitemap.xml` `/robots.txt` `/ads.txt` | 피드 · 사이트맵 · 검색엔진 · 애드센스 |
 
@@ -55,6 +56,13 @@ draft: false # true 면 빌드에서 빠진다 (개발 서버에서는 보인다
 대표 라벨: `정부지원·복지` · `세금·연말정산` · `금융·카드·대출` · `주식·ETF` · `코인` · `부동산·청약` (`src/site.ts`)
 
 이미지는 `public/blog/images/YYYY/MM/` 에 두고 `![설명](/blog/images/2027/01/slug-1.png)` 로 쓴다.
+
+마감이 있는 글은 `deadline: 2027-01-08` 과 `deadlineName: "○○ 신청"` 을 넣으면, 날짜가 지난 뒤 첫 빌드부터 글 위와 목록에 마감 표시가 붙는다.
+
+## 계산기
+
+- 계산식은 `src/lib/calc.ts`, 입력 칸·설명·근거·연결할 글은 `src/data/tools.ts`. 세율·한도가 바뀌면 둘을 함께 고치고 `pnpm test` 를 돌린다
+- 본문에 출처 링크가 없는 예전 글의 "공식 안내에서 확인하기" 는 `src/data/official-links.ts` 에서 관리한다
 
 ### 계산기 같은 컴포넌트 넣기
 

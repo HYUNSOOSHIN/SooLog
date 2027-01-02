@@ -77,5 +77,5 @@ tags: ["교육비 세액공제", "대학생 등록금", "연말정산", "학원�
 ### 함께 보면 좋은 글
 
 - [연말정산 미리보기, 12월 한 달 남았을 때 바꿀 수 있는 것들](/blog/2026/11/year-end-tax-preview-december.html)
-- [신용카드 소득공제 한도, 올해 얼마 쓰면 다 차나 (총급여·자녀 수별 금액표)](/blog/2026/11/credit-card-deduction-limit-2026.html)
-- [의료비 세액공제 계산표: 총급여별 3% 문턱과 12월에 손볼 3가지](/blog/2026/11/medical-expense-tax-credit-december-check.html)
+- [신용카드 소득공제 한도 2026: 자녀 수별 300만~400만 원, 얼마를 써야 다 찰까](/blog/2026/12/credit-card-deduction-child-limit-2026.html)
+- [의료비 세액공제 3% 문턱, 연봉별 계산표와 12월 결제 판단 3가지 경우](/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html)

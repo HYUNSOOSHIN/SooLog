@@ -55,11 +55,11 @@ tags: ["청년 IRP 세액공제", "연금계좌 세액공제", "퇴직연금", "
 
 - IRP는 무주택자의 본인 명의 주택 구입, 6개월 이상 요양, 5년 이내 파산·개인회생 같은 정해진 사유가 있어야 중도인출할 수 있어요. 다른 이유로 돈이 필요하면 해지해야 하고, 세액공제받은 원금과 운용수익에 기타소득세 16.5%가 붙습니다.
 - 연금저축에 쌓인 돈을 IRP로 옮겨도 공제받는 납입액은 늘지 않아요. 연금계좌끼리 이전한 금액은 세액공제 대상에서 빠집니다.
-- 2026년 한도는 12월 31일이 지나면 사라져요. 15%를 기다리며 올해 납입을 미룰 이유는 없습니다. 올해 남은 한도를 채웠을 때 얼마나 줄어드는지는 [연금저축·IRP 남은 한도를 12월 31일까지 채울 때의 환급액](https://www.hyunsooshin.com/blog/2026/12/pension-savings-irp-tax-credit-year-end.html)에 정리해 두었어요.
+- 2026년 한도는 12월 31일이 지나면 사라져요. 15%를 기다리며 올해 납입을 미룰 이유는 없습니다. 올해 남은 한도를 채웠을 때 얼마나 줄어드는지는 [연금저축·IRP 남은 한도를 12월 31일까지 채울 때의 환급액](/blog/2026/12/pension-savings-irp-tax-credit-year-end.html)에 정리해 두었어요.
 
 개인적으로는 3%포인트를 더 받자고 비상금까지 IRP에 넣는 건 권하지 않아요. 급할 때 해지하면 16.5%를 다시 내야 해서 공제로 얻은 이득이 금방 사라지거든요. 생활비 몇 달 치를 따로 떼어 두고 남는 돈부터 IRP로 돌리는 편이 낫다고 봅니다.
 
-2027년에는 청년이 받을 수 있는 세제 혜택이 하나 더 생기니, [생산적 금융 ISA의 청년 소득공제](https://www.hyunsooshin.com/blog/2026/12/productive-finance-isa-2027-youth-income-deduction.html)와 함께 놓고 어디에 먼저 넣을지 비교해 보세요.
+2027년에는 청년이 받을 수 있는 세제 혜택이 하나 더 생기니, [생산적 금융 ISA의 청년 소득공제](/blog/2026/12/productive-finance-isa-2027-youth-income-deduction.html)와 함께 놓고 어디에 먼저 넣을지 비교해 보세요.
 
 ## 1월에 무엇부터 하면 되나요?
 
@@ -69,6 +69,6 @@ tags: ["청년 IRP 세액공제", "연금계좌 세액공제", "퇴직연금", "
 
 ### 함께 보면 좋은 글
 
-- [연금저축 IRP 세액공제 12월 31일까지, 남은 한도 채우면 얼마 줄까](https://www.hyunsooshin.com/blog/2026/12/pension-savings-irp-tax-credit-year-end.html)
-- [생산적 금융 ISA 청년 소득공제 200만 원: 납입액별 절세 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/productive-finance-isa-2027-youth-income-deduction.html)
-- [ISA 만기 연금 전환, 12월에 옮기면 추가 세액공제 최대 49만 5천 원 (계산표)](https://www.hyunsooshin.com/blog/2026/11/isa-maturity-pension-transfer-december.html)
+- [연금저축 IRP 세액공제 12월 31일까지, 남은 한도 채우면 얼마 줄까](/blog/2026/12/pension-savings-irp-tax-credit-year-end.html)
+- [생산적 금융 ISA 청년 소득공제 200만 원: 납입액별 절세 계산표와 착각 3가지](/blog/2026/12/productive-finance-isa-2027-youth-income-deduction.html)
+- [ISA 만기 연금 전환, 12월에 옮기면 추가 세액공제 최대 49만 5천 원 (계산표)](/blog/2026/11/isa-maturity-pension-transfer-december.html)

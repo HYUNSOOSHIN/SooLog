@@ -32,9 +32,17 @@ export function postsByLabel(posts: Post[]) {
     }));
 }
 
-/** 같은 라벨 글 중 최신 n 개 (자기 자신 제외) */
+/** 마감일이 지난 글인지 (한국 시간으로 마감일 다음 날 0시부터). 빌드할 때 판단한다 */
+export function isClosed(post: Post, now = new Date()): boolean {
+    const { deadline } = post.data;
+    // deadline 은 UTC 자정으로 읽히므로 한국 날짜 기준 다음 날 0시는 15시간 뒤다
+    return deadline !== undefined && now.getTime() >= deadline.getTime() + 15 * 60 * 60 * 1000;
+}
+
+/** 같은 라벨 글 중 최신 n 개 (자기 자신 제외, 마감된 글은 뒤로) */
 export function relatedPosts(posts: Post[], current: Post, n = 5): Post[] {
-    return posts.filter((p) => p.id !== current.id && p.data.labels.some((l) => current.data.labels.includes(l))).slice(0, n);
+    const same = posts.filter((p) => p.id !== current.id && p.data.labels.some((l) => current.data.labels.includes(l)));
+    return [...same.filter((p) => !isClosed(p)), ...same.filter((p) => isClosed(p))].slice(0, n);
 }
 
 const dateFormatter = new Intl.DateTimeFormat("ko-KR", {

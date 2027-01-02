@@ -65,7 +65,7 @@ tags: ["민생지킴크레딧", "불법사금융예방대출", "서민금융진�
 
 지금 불법사금융예방대출을 쓰고 있다면, 새 상품을 함께 받을 수 있는지나 옮겨 탈 수 있는지도 아직 발표되지 않았어요. 남은 대출이 있다면 신청 전에 1397에 먼저 물어보세요.
 
-여러 곳에 빚이 쌓인 자영업자라면 소액 대출보다 채무조정이 먼저일 수 있어요. 신청 기간이 1년 늘어난 [새출발기금 2027년 연장과 대상 확대](https://www.hyunsooshin.com/blog/2026/12/new-start-fund-extension-2027.html) 내용도 함께 확인해 보세요.
+여러 곳에 빚이 쌓인 자영업자라면 소액 대출보다 채무조정이 먼저일 수 있어요. 신청 기간이 1년 늘어난 [새출발기금 2027년 연장과 대상 확대](/blog/2026/12/new-start-fund-extension-2027.html) 내용도 함께 확인해 보세요.
 
 ## 신청 전에 놓치기 쉬운 점은?
 
@@ -81,5 +81,5 @@ tags: ["민생지킴크레딧", "불법사금융예방대출", "서민금융진�
 
 ### 함께 보면 좋은 글
 
-- [생계비계좌 분리송금 1월 1일 시행: 월급 300만 원 상황별 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/living-expense-account-split-deposit-january-2027.html)
-- [새출발기금 연장 2027년 12월 31일까지: 대상 확대와 1월부터 생기는 6개월 조건](https://www.hyunsooshin.com/blog/2026/12/new-start-fund-extension-2027.html)
+- [생계비계좌 분리송금 1월 1일 시행: 월급 300만 원 상황별 계산표와 착각 3가지](/blog/2026/12/living-expense-account-split-deposit-january-2027.html)
+- [새출발기금 연장 2027년 12월 31일까지: 대상 확대와 1월부터 생기는 6개월 조건](/blog/2026/12/new-start-fund-extension-2027.html)

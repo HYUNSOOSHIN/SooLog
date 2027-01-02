@@ -98,10 +98,10 @@ tags: ["실손보험료 인상", "5세대 실손", "계약전환 할인", "선�
 
 보험료가 오르는 해라면 받지 않은 보험금이 있는지도 함께 보세요. 카드 결제 내역으로 최근 3년 병·의원 방문을 찾아 청구하지 않은 실손보험금을 알려 주는 '실손24' 서비스가 2027년 1분기에 나올 예정입니다. 실손보험금은 3년이 지나면 소멸시효가 끝납니다.
 
-보험료를 연말정산에서 공제받는 조건은 [보험료 세액공제 계약자·피보험자 조합 정리](https://www.hyunsooshin.com/blog/2026/11/insurance-premium-tax-credit-2026.html)에서, 실손보험금으로 돌려받은 병원비를 어떻게 처리하는지는 [실손보험금 받은 의료비 연말정산 계산](https://www.hyunsooshin.com/blog/2026/12/year-end-tax-medical-expense-indemnity-insurance-2026.html)에서 볼 수 있습니다.
+보험료를 연말정산에서 공제받는 조건은 [보험료 세액공제 계약자·피보험자 조합 정리](/blog/2026/11/insurance-premium-tax-credit-2026.html)에서, 실손보험금으로 돌려받은 병원비를 어떻게 처리하는지는 [실손보험금 받은 의료비 연말정산 계산](/blog/2026/12/year-end-tax-medical-expense-indemnity-insurance-2026.html)에서 볼 수 있습니다.
 
 ### 함께 보면 좋은 글
 
-- [실손보험금 받은 의료비 연말정산: 총급여 5천만 원 수령액별 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/year-end-tax-medical-expense-indemnity-insurance-2026.html)
-- [보험료 세액공제 최대 13만 2천 원, 계약자·피보험자 8가지 조합표](https://www.hyunsooshin.com/blog/2026/11/insurance-premium-tax-credit-2026.html)
-- [2027 4대보험 요율: 국민연금 10%·장기요양 0.9994%, 월급별 공제액](https://www.hyunsooshin.com/blog/2026/12/2027-social-insurance-rates-paycheck.html)
+- [실손보험금 받은 의료비 연말정산: 총급여 5천만 원 수령액별 계산표와 착각 3가지](/blog/2026/12/year-end-tax-medical-expense-indemnity-insurance-2026.html)
+- [보험료 세액공제 최대 13만 2천 원, 계약자·피보험자 8가지 조합표](/blog/2026/11/insurance-premium-tax-credit-2026.html)
+- [2027 4대보험 요율: 국민연금 10%·장기요양 0.9994%, 월급별 공제액](/blog/2026/12/2027-social-insurance-rates-paycheck.html)

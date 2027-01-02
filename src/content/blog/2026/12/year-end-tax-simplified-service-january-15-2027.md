@@ -40,7 +40,7 @@ tags: ["연말정산 간소화", "연말정산 일정", "의료비 세액공제"
 4. 신고가 들어가면 국세청이 그 병원에 자료를 추가하거나 고쳐 내라고 요청합니다.
 5. 그래도 자료에 안 보이면 해당 병원에서 의료비 영수증을 받아 회사에 직접 냅니다.
 
-신고센터는 병원·약국 자료가 빠졌을 때 쓰는 곳입니다. 처음부터 간소화에 잘 올라오지 않는 영수증은 발급처에서 직접 받아야 하는데, 어떤 것들이 그런지는 [간소화에 안 뜨는 영수증 6가지와 발급처](https://www.hyunsooshin.com/blog/2026/12/year-end-tax-simplified-service-missing-receipts-2026.html)에 모아 두었습니다.
+신고센터는 병원·약국 자료가 빠졌을 때 쓰는 곳입니다. 처음부터 간소화에 잘 올라오지 않는 영수증은 발급처에서 직접 받아야 하는데, 어떤 것들이 그런지는 [간소화에 안 뜨는 영수증 6가지와 발급처](/blog/2026/12/year-end-tax-simplified-service-missing-receipts-2026.html)에 모아 두었습니다.
 
 ## 병원비 60만 원을 찾으면 세금은 얼마나 줄어드나요?
 
@@ -59,7 +59,7 @@ tags: ["연말정산 간소화", "연말정산 일정", "의료비 세액공제"
 
 ## 일괄제공 회사에 다니면 무엇이 달라지나요?
 
-1월 19일(화)까지 홈택스나 모바일 홈택스에서 본인 인증을 거쳐 동의하면, 1월 20일(수)부터 자료가 회사로 넘어가 PDF를 따로 낼 필요가 없습니다. 회사가 1월 14일까지 명단을 올리지 않았다면 일괄제공 대상이 아니므로 예전처럼 직접 내려받아 내야 합니다. 부양가족 자료까지 넘기려면 누가 무엇에 동의해야 하는지는 [연말정산 일괄제공 동의 가족별 체크표](https://www.hyunsooshin.com/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)에서 확인하세요.
+1월 19일(화)까지 홈택스나 모바일 홈택스에서 본인 인증을 거쳐 동의하면, 1월 20일(수)부터 자료가 회사로 넘어가 PDF를 따로 낼 필요가 없습니다. 회사가 1월 14일까지 명단을 올리지 않았다면 일괄제공 대상이 아니므로 예전처럼 직접 내려받아 내야 합니다. 부양가족 자료까지 넘기려면 누가 무엇에 동의해야 하는지는 [연말정산 일괄제공 동의 가족별 체크표](/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)에서 확인하세요.
 
 ## 연말정산 환급금은 언제 들어오나요?
 
@@ -75,6 +75,6 @@ tags: ["연말정산 간소화", "연말정산 일정", "의료비 세액공제"
 
 ### 함께 보면 좋은 글
 
-- [연말정산 일괄제공 동의 1월 19일까지, 가족별 동의 체크표와 실수 3가지](https://www.hyunsooshin.com/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)
-- [연말정산 간소화에 안 뜨는 영수증 6가지, 발급처와 절세액 계산표](https://www.hyunsooshin.com/blog/2026/12/year-end-tax-simplified-service-missing-receipts-2026.html)
-- [의료비 세액공제 3% 문턱, 연봉별 계산표와 12월 결제 판단 3가지 경우](https://www.hyunsooshin.com/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html)
+- [연말정산 일괄제공 동의 1월 19일까지, 가족별 동의 체크표와 실수 3가지](/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)
+- [연말정산 간소화에 안 뜨는 영수증 6가지, 발급처와 절세액 계산표](/blog/2026/12/year-end-tax-simplified-service-missing-receipts-2026.html)
+- [의료비 세액공제 3% 문턱, 연봉별 계산표와 12월 결제 판단 3가지 경우](/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html)

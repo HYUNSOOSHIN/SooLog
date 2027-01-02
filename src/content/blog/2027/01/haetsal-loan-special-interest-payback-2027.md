@@ -71,7 +71,7 @@ tags: ["햇살론 특례보증", "이자 페이백", "서민금융", "징검다�
 
 2년 이상 성실하게 갚았거나 최근 3년 안에 다 갚았다면 은행의 징검다리론을 볼 만합니다. 햇살론, 미소 생계자금, 새희망홀씨 이용자가 대상이고, 정부가 3.5%p를 이자로 지원해 9% 안팎이던 금리를 5.5% 이내로 낮추는 예산이 2027년에 반영됐어요. 지원이 언제부터 시작되는지는 시행 공고로 확인해야 합니다.
 
-신용 하위 50% 이하이고 급하게 소액이 필요한 상황이라면 [연 4.5% 민생지킴크레딧의 대상과 월 상환액](https://www.hyunsooshin.com/blog/2026/12/minsaeng-jikim-credit-january-2027.html)도 함께 비교해 보세요.
+신용 하위 50% 이하이고 급하게 소액이 필요한 상황이라면 [연 4.5% 민생지킴크레딧의 대상과 월 상환액](/blog/2026/12/minsaeng-jikim-credit-january-2027.html)도 함께 비교해 보세요.
 
 ## 지금 확인해 둘 일은 무엇인가요?
 
@@ -81,6 +81,6 @@ tags: ["햇살론 특례보증", "이자 페이백", "서민금융", "징검다�
 
 ### 함께 보면 좋은 글
 
-- [민생지킴크레딧 1월 출시 예정: 연 4.5%·최대 200만 원, 대상과 월 상환액](https://www.hyunsooshin.com/blog/2026/12/minsaeng-jikim-credit-january-2027.html)
-- [새출발기금 연장 2027년 12월 31일까지: 대상 확대와 1월부터 생기는 6개월 조건](https://www.hyunsooshin.com/blog/2026/12/new-start-fund-extension-2027.html)
-- [생계비계좌 분리송금 1월 1일 시행: 월급 300만 원 상황별 계산표와 착각 3가지](https://www.hyunsooshin.com/blog/2026/12/living-expense-account-split-deposit-january-2027.html)
+- [민생지킴크레딧 1월 출시 예정: 연 4.5%·최대 200만 원, 대상과 월 상환액](/blog/2026/12/minsaeng-jikim-credit-january-2027.html)
+- [새출발기금 연장 2027년 12월 31일까지: 대상 확대와 1월부터 생기는 6개월 조건](/blog/2026/12/new-start-fund-extension-2027.html)
+- [생계비계좌 분리송금 1월 1일 시행: 월급 300만 원 상황별 계산표와 착각 3가지](/blog/2026/12/living-expense-account-split-deposit-january-2027.html)

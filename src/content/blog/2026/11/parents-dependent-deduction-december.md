@@ -30,7 +30,7 @@ tags: ["부양가족공제", "소득공제", "연말정산", "인적공제"]
 
 예를 들어 72세 어머니를 24% 구간인 형이 올리면 60만 원, 15% 구간인 동생이 올리면 37만 5천 원이 줄어요. 누가 받느냐로 22만 5천 원이 갈리는 셈입니다. 과세표준이 구간 경계에 걸쳐 있으면 실제 금액은 이보다 조금 작을 수 있어요.
 
-저는 가족 전체로 보면 세율이 높은 쪽이 받는 게 맞다고 봐요. 다만 부모님 병원비를 실제로 누가 내는지도 같이 따져 보세요. 의료비 공제 구조는 [의료비 세액공제 계산표](/blog/2026/11/medical-expense-tax-credit-december-check.html)에 정리해 뒀어요.
+저는 가족 전체로 보면 세율이 높은 쪽이 받는 게 맞다고 봐요. 다만 부모님 병원비를 실제로 누가 내는지도 같이 따져 보세요. 의료비 공제 구조는 [의료비 세액공제 계산표](/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html)에 정리해 뒀어요.
 
 ## 소득 100만 원은 무엇을 기준으로 따지나요?
 
@@ -58,6 +58,6 @@ tags: ["부양가족공제", "소득공제", "연말정산", "인적공제"]
 
 ### 함께 보면 좋은 글
 
-- [의료비 세액공제 계산표: 총급여별 3% 문턱과 12월에 손볼 3가지](/blog/2026/11/medical-expense-tax-credit-december-check.html)
+- [의료비 세액공제 3% 문턱, 연봉별 계산표와 12월 결제 판단 3가지 경우](/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html)
 - [연말정산 미리보기, 12월 한 달 남았을 때 바꿀 수 있는 것들](/blog/2026/11/year-end-tax-preview-december.html)
-- [연금저축·IRP 세액공제, 12월에 넣으면 얼마 돌려받나 (연봉별 표)](/blog/2026/11/pension-irp-tax-credit-december.html)
+- [연금저축·IRP 세액공제: 납입액별 환급액과 한도 나누는 순서](/blog/2026/12/pension-savings-irp-tax-credit-year-end.html)

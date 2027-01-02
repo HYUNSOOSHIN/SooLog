@@ -82,6 +82,6 @@ tags: ["2026 연말정산", "맞벌이 연말정산", "보험료 세액공제", 
 
 ### 함께 보면 좋은 글
 
-- [의료비 세액공제 계산표: 총급여별 3% 문턱과 12월에 손볼 3가지](/blog/2026/11/medical-expense-tax-credit-december-check.html)
+- [의료비 세액공제 3% 문턱, 연봉별 계산표와 12월 결제 판단 3가지 경우](/blog/2026/12/medical-expense-tax-credit-3-percent-december-2026.html)
 - [해외주식 양도세 0원이어도 부양가족 공제 탈락, 100만 원 기준 (이익별 계산표)](/blog/2026/11/overseas-stock-dependent-deduction-2026.html)
 - [연말정산 미리보기, 12월 한 달 남았을 때 바꿀 수 있는 것들](/blog/2026/11/year-end-tax-preview-december.html)

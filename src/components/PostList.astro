@@ -1,7 +1,7 @@
 ---
 import AdUnit from "./AdUnit.astro";
 import { BLOG } from "../site";
-import { formatDate, postUrl, type Post } from "../lib/posts";
+import { formatDate, isClosed, postUrl, type Post } from "../lib/posts";
 
 export interface Props {
     posts: Post[];
@@ -25,7 +25,10 @@ const adAfter = inFeedAd && BLOG.adSlots.listInFeed && posts.length > 5 ? 5 : -1
             )}
             <li>
                 <a href={postUrl(post)}>
-                    <h3>{post.data.title}</h3>
+                    <h3>
+                        {isClosed(post) && <span class="closed-badge">마감</span>}
+                        {post.data.title}
+                    </h3>
                     {showDescription && <p class="description">{post.data.description}</p>}
                     <p class="meta">
                         <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>

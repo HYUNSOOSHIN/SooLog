@@ -65,4 +65,4 @@ tags: []
 
 - [부양가족 소득요건 300만 원, 2027년 소득부터: 소득 종류별 기준표와 착각 3가지](/blog/2026/12/dependent-deduction-income-threshold-3-million-2027.html)
 - [연말정산 일괄제공 동의 1월 19일까지, 가족별 동의 체크표와 실수 3가지](/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)
-- [월세 세액공제 2027년 한도 1,400만 원, 월세별 공제액 비교표와 착각 3가지](/blog/2026/12/rent-tax-credit-limit-14-million-2027.html)
+- [월세 세액공제 2026 연말정산: 조건·서류와 2027년 한도 1,400만 원](/blog/2026/12/monthly-rent-tax-credit-2026.html)

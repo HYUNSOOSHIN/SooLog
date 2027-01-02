@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolList from "../../components/ToolList.astro";
+import "../../styles/tools.scss";
+
+const description = "4대보험, 월세·의료비·연금저축 세액공제, 신용카드 소득공제, 고향사랑기부를 내 숫자로 바로 계산하는 무료 계산기 모음입니다.";
+---
+
+<BaseLayout title="생활 돈 계산기" description={description}>
+    <section class="tools-page">
+        <h1>생활 돈 계산기</h1>
+        <p class="lead">
+            블로그에 정리한 계산식을 내 숫자로 바로 확인할 수 있게 만들었습니다. 계산식과 근거 조문은 계산기마다 아래쪽에 적어 두었어요. 입력한 숫자는 브라우저 안에서만 계산하고 저장하거나
+            보내지 않습니다.
+        </p>
+        <ToolList />
+    </section>
+</BaseLayout>

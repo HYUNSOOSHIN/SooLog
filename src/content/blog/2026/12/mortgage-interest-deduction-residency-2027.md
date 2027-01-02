@@ -48,7 +48,7 @@ tags: ["주택담보대출 이자 소득공제", "장기주택저당차입금", 
 | 15년 이상 | 둘 다 해당 없음 | 800만 원 |
 | 10년 이상 | 고정금리 또는 비거치식 분할상환 | 600만 원 |
 
-이 한도는 이자상환액 공제 하나에만 걸리는 게 아닙니다. [전세자금대출 원리금 40% 소득공제](https://www.hyunsooshin.com/blog/2026/11/jeonse-loan-income-deduction-december.html)와 [청약통장 납입액 소득공제](https://www.hyunsooshin.com/blog/2026/11/housing-subscription-deduction-december.html)를 합친 금액이 위 한도를 넘을 수 없으니, 세 가지를 함께 받는 경우라면 합계부터 확인하세요.
+이 한도는 이자상환액 공제 하나에만 걸리는 게 아닙니다. [전세자금대출 원리금 40% 소득공제](/blog/2026/11/jeonse-loan-income-deduction-december.html)와 [청약통장 납입액 소득공제](/blog/2026/11/housing-subscription-deduction-december.html)를 합친 금액이 위 한도를 넘을 수 없으니, 세 가지를 함께 받는 경우라면 합계부터 확인하세요.
 
 ## 이자 1,000만 원을 냈다면 세금이 얼마나 줄어드나요?
 
@@ -104,6 +104,6 @@ tags: ["주택담보대출 이자 소득공제", "장기주택저당차입금", 
 
 ### 함께 보면 좋은 글
 
-- [전세자금대출 소득공제, 갚은 원리금 40% 받는 조건과 계산](https://www.hyunsooshin.com/blog/2026/11/jeonse-loan-income-deduction-december.html)
-- [청약통장 소득공제, 300만 원 넣으면 세금은 얼마 줄어드나 (세율별 계산)](https://www.hyunsooshin.com/blog/2026/11/housing-subscription-deduction-december.html)
-- [연말정산 일괄제공 동의 1월 19일까지, 가족별 동의 체크표와 실수 3가지](https://www.hyunsooshin.com/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)
+- [전세자금대출 소득공제, 갚은 원리금 40% 받는 조건과 계산](/blog/2026/11/jeonse-loan-income-deduction-december.html)
+- [청약통장 소득공제, 300만 원 넣으면 세금은 얼마 줄어드나 (세율별 계산)](/blog/2026/11/housing-subscription-deduction-december.html)
+- [연말정산 일괄제공 동의 1월 19일까지, 가족별 동의 체크표와 실수 3가지](/blog/2026/12/year-end-tax-bulk-data-consent-2026.html)

@@ -17,6 +17,9 @@ const blog = defineCollection({
         description: z.string().max(150),
         pubDate: z.coerce.date(),
         updatedDate: z.coerce.date().optional(),
+        // 신청·적용 마감일(한국 날짜)과 무엇의 마감인지. 지나면 글 위와 목록에 '마감' 표시가 붙는다
+        deadline: z.coerce.date().optional(),
+        deadlineName: z.string().optional(),
         // 대표 라벨(site.ts 의 LABELS) 1개 이상
         labels: z.array(z.enum(LABEL_NAMES)).min(1),
         // 대표 라벨 밖의 자유 키워드

@@ -62,7 +62,7 @@ tags: ["경정청구", "연말정산", "중소기업 취업자 감면", "청년 
 
 저는 감면이 1년 내내 적용되는 해라면 공제 항목을 하나 더 늘리기보다 결정세액부터 확인하는 게 낫다고 봐요. 감면으로 세금이 크게 줄어든 상태에서는 결정세액이 0원 아래로 내려가지 않아서, 공제를 더 넣어도 돌려받을 몫이 남지 않을 수 있거든요.
 
-반대로 감면이 상반기에 끝나는 해에는 하반기 근로분에 감면 없이 세금이 붙어요. 이런 해라면 [월세 세액공제 12월 점검](/blog/2026/11/monthly-rent-tax-credit-december-check.html)이나 [신용카드 소득공제 한도 금액표](/blog/2026/11/credit-card-deduction-limit-2026.html)를 다시 챙기는 효과가 커집니다.
+반대로 감면이 상반기에 끝나는 해에는 하반기 근로분에 감면 없이 세금이 붙어요. 이런 해라면 [월세 세액공제 12월 점검](/blog/2026/12/monthly-rent-tax-credit-2026.html)이나 [신용카드 소득공제 한도 금액표](/blog/2026/12/credit-card-deduction-child-limit-2026.html)를 다시 챙기는 효과가 커집니다.
 
 ## 내년에 입사한다면?
 
@@ -76,6 +76,6 @@ tags: ["경정청구", "연말정산", "중소기업 취업자 감면", "청년 
 
 ### 함께 보면 좋은 글
 
-- [신용카드 소득공제 한도, 올해 얼마 쓰면 다 차나 (총급여·자녀 수별 금액표)](/blog/2026/11/credit-card-deduction-limit-2026.html)
+- [신용카드 소득공제 한도 2026: 자녀 수별 300만~400만 원, 얼마를 써야 다 찰까](/blog/2026/12/credit-card-deduction-child-limit-2026.html)
 - [청약통장 소득공제, 300만 원 넣으면 세금은 얼마 줄어드나 (세율별 계산)](/blog/2026/11/housing-subscription-deduction-december.html)
-- [2027년 국민연금 보험료율 10%, 월급별 공제액 계산표 (건보 동결·장기요양 인상)](/blog/2026/12/2027-national-pension-rate-payroll-deduction.html)
+- [2027 4대보험 요율: 국민연금 10%·장기요양 0.9994%, 월급별 공제액](/blog/2026/12/2027-social-insurance-rates-paycheck.html)

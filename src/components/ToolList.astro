@@ -1,0 +1,16 @@
+---
+import { TOOLS, toolUrl } from "../data/tools";
+
+// 계산기 목록 (홈과 /tools/)
+---
+
+<ul class="tool-list">
+    {TOOLS.map((tool) => (
+        <li>
+            <a href={toolUrl(tool)}>
+                <strong>{tool.title}</strong>
+                <span>{tool.summary}</span>
+            </a>
+        </li>
+    ))}
+</ul>

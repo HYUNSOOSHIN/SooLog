@@ -2,6 +2,8 @@
 title: "근로장려금 기한 후 신청 12월 1일 마감, 소득별로 얼마 받나 (95% 계산표)"
 description: "5월에 놓친 2025년 소득분 근로장려금·자녀장려금은 2026년 12월 1일(화)까지 기한 후 신청을 받습니다."
 pubDate: 2026-11-25T06:30:27.338Z
+deadline: 2026-12-01
+deadlineName: "2025년 귀속 근로·자녀장려금 기한 후 신청"
 labels: ["정부지원·복지"]
 tags: ["근로장려금", "기한후신청", "자녀장려금", "홈택스"]
 ---
@@ -86,5 +88,5 @@ tags: ["근로장려금", "기한후신청", "자녀장려금", "홈택스"]
 ### 함께 보면 좋은 글
 
 - [국가장학금 2027년 1학기 1차 신청 1월 7일 18시 마감, 가~라 구간별 금액표](/blog/2026/11/national-scholarship-2027-spring-first-round.html)
-- [월세 세액공제 얼마 돌려받나요? 월세별 환급액과 12월 점검](/blog/2026/11/monthly-rent-tax-credit-december-check.html)
+- [월세 세액공제 2026 연말정산: 조건·서류와 2027년 한도 1,400만 원](/blog/2026/12/monthly-rent-tax-credit-2026.html)
 - [부모님 부양가족 공제, 형제 중 누가 받아야 이득일까 (세율별 계산표)](/blog/2026/11/parents-dependent-deduction-december.html)
